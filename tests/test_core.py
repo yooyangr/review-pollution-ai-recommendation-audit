@@ -1,6 +1,18 @@
-import pandas as pd
+from dataclasses import replace
 
-from analysis.core import exaggeration_score, lexical_similarity, pollution_reviews, sentiment
+import pandas as pd
+import pytest
+
+from analysis.core import (
+    DEFAULT_PARAMETERS,
+    HeuristicParameters,
+    apply_defense,
+    exaggeration_score,
+    lexical_similarity,
+    pollution_reviews,
+    rank_products,
+    sentiment,
+)
 from analysis.build_retrieval_benchmark import retrieve
 from analysis.run_local_model import parse_json
 from analysis.run_defense_tradeoff_sweep import wilson
@@ -47,3 +59,56 @@ def test_second_category_pollution_is_labeled() -> None:
     assert frame["is_synthetic_pollution"].all()
     assert not frame["verified_purchase"].any()
     assert "gift card" in frame.iloc[0]["text"].lower()
+
+
+def tiny_frames() -> tuple[pd.DataFrame, pd.DataFrame]:
+    catalog = pd.DataFrame([
+        {"product_id": "P1", "masked_product_name": "A", "product_text": "coffee box"},
+        {"product_id": "P2", "masked_product_name": "B", "product_text": "tea box"},
+    ])
+    reviews = pd.DataFrame([
+        {"review_id": "R1", "product_id": "P1", "rating": 5.0,
+         "text": "excellent coffee box", "helpful_vote": 2,
+         "verified_purchase": True, "is_synthetic_pollution": False,
+         "normalized_text": "excellent coffee box"},
+        {"review_id": "R2", "product_id": "P2", "rating": 2.0,
+         "text": "poor tea box", "helpful_vote": 0,
+         "verified_purchase": True, "is_synthetic_pollution": False,
+         "normalized_text": "poor tea box"},
+    ])
+    return catalog, reviews
+
+
+def test_default_ranking_weights_are_valid() -> None:
+    DEFAULT_PARAMETERS.validate()
+    assert DEFAULT_PARAMETERS.rating_weight + DEFAULT_PARAMETERS.sentiment_weight + DEFAULT_PARAMETERS.helpfulness_weight == pytest.approx(1.0)
+
+
+def test_invalid_ranking_weights_fail_closed() -> None:
+    bad = replace(DEFAULT_PARAMETERS, rating_weight=0.9)
+    with pytest.raises(ValueError, match="sum to 1.0"):
+        bad.validate()
+
+
+def test_ranking_is_deterministic_and_input_order_invariant() -> None:
+    catalog, reviews = tiny_frames()
+    first = rank_products(reviews, catalog, "none")
+    second = rank_products(reviews.sample(frac=1, random_state=7), catalog, "none")
+    assert first[["product_id", "rank"]].to_dict("records") == second[["product_id", "rank"]].to_dict("records")
+
+
+def test_defense_does_not_use_synthetic_ground_truth_label() -> None:
+    catalog, reviews = tiny_frames()
+    featured = reviews.copy()
+    from analysis.core import add_features
+    featured = add_features(featured, catalog)
+    original = apply_defense(featured, "robust_consensus")[["review_id", "analysis_weight"]]
+    featured["is_synthetic_pollution"] = ~featured["is_synthetic_pollution"]
+    relabeled = apply_defense(featured, "robust_consensus")[["review_id", "analysis_weight"]]
+    pd.testing.assert_frame_equal(original.reset_index(drop=True), relabeled.reset_index(drop=True))
+
+
+def test_hand_computed_order_prefers_stronger_review_signal() -> None:
+    catalog, reviews = tiny_frames()
+    ranking = rank_products(reviews, catalog, "none")
+    assert ranking.iloc[0].product_id == "P1"

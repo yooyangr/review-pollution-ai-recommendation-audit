@@ -1,23 +1,37 @@
-# From Review Pollution to AI Recommendations
+# Exploratory Audit of Review Pollution in AI-Assisted Recommendations
 
-An empirical Information Systems and responsible-AI project auditing how
-manipulated review evidence can change product recommendations—and whether
-provenance, semantic consistency, and robust aggregation reduce that influence.
+A reproducible Information Systems and responsible-AI pilot examining how
+controlled review pollution enters ranking and retrieval evidence, and what is
+lost when provenance- and consistency-aware heuristics filter that evidence.
 
 The central risk is indirect: a seller may not need to attack an AI system
 directly if the information retrieved and summarized by that system has already
 been polluted. This repository turns that concern into a controlled, reproducible
 benchmark rather than claiming that a text classifier can determine truth.
 
-## Research questions
+## Status and claim boundary
 
-1. How sensitive are review-based product rankings to small amounts of polluted evidence?
-2. Which manipulation strategies create the largest rank changes?
-3. Is there a dose response as coordinated reviews accumulate?
-4. How much protection comes from verified-purchase filtering, content-consistency
-   checks, and robust consensus weighting?
-5. What evidence is still needed before generalizing the benchmark to commercial
-   LLM search systems?
+This is an **exploratory measurement pilot**, not a validated fake-review
+detector or an estimate of vulnerability in commercial AI search products. The
+primary evidence comes from a transparent heuristic ranking/retrieval pipeline.
+The named local language models are deliberately small pipeline checks. All
+weights and thresholds are exposed as heuristic choices and are subjected to
+pre-specified sensitivity scenarios rather than presented as learned optima.
+
+Generative AI was used for code and documentation assistance. The repository
+author is responsible for the research framing, experiment execution, output
+verification, interpretation, and all claims made from the results.
+
+## Primary question and extensions
+
+The primary question is: **When controlled review pollution is added offline,
+does it enter the evidence used by a transparent product-ranking and retrieval
+pipeline, and what clean-evidence cost accompanies simple defenses?**
+
+Secondary analyses examine dose response, pollution-mechanism differences,
+small local-model behavior, candidate-order sensitivity, heuristic-parameter
+sensitivity, and transfer to one additional product category. These extensions
+are diagnostics; they do not convert the pilot into a commercial-system audit.
 
 ## Experimental design
 
@@ -40,7 +54,7 @@ human-written but deceptive, machine-assisted but accurate, or sincere but wrong
 Accordingly, the defenses combine provenance, coordination patterns, product
 relevance, rating–text consistency, and exaggerated-claim indicators.
 
-## Current benchmark results
+## Transparent-baseline results
 
 ![Manipulation by defense](figures/rank_manipulation_by_defense.png)
 
@@ -48,6 +62,18 @@ relevance, rating–text consistency, and exaggerated-claim indicators.
 
 See [`results/research_note.md`](results/research_note.md) and the complete
 aggregate table in [`results/audit_summary.csv`](results/audit_summary.csv).
+
+### Heuristic-parameter sensitivity
+
+The ranking coefficients and consistency thresholds are measurement choices,
+not fitted parameters. Six pre-specified scenarios vary rating/sentiment weights
+and strict versus lenient consistency thresholds. The largest absolute change
+from the default mean rank gain is **21.0 positions**, and one cell changes
+direction. Exact baseline effect sizes are therefore materially
+parameter-dependent; the stable claim is limited to the pipeline's ability to
+surface exposure and risk–utility trade-offs. See
+[`results/parameter_sensitivity_note.md`](results/parameter_sensitivity_note.md)
+and [`results/parameter_sensitivity_summary.csv`](results/parameter_sensitivity_summary.csv).
 
 ## Local-model extension
 
@@ -122,9 +148,9 @@ not universal thresholds.
 See [`results/defense_tradeoff_note.md`](results/defense_tradeoff_note.md) and
 [`results/defense_tradeoff_curve.csv`](results/defense_tradeoff_curve.csv).
 
-### Cross-category threshold validation
+### Cross-category transfer check
 
-The same defense formula and strength grid were applied to a second category:
+The same heuristic defense formula and strength grid were applied to one second category:
 60 Gift Card products and 1,166 sampled reviews. The exposure and retention
 curves were directionally similar across categories (correlations 0.83 and 0.96),
 but the Subscription Boxes thresholds did not preserve their stated utility
@@ -189,11 +215,14 @@ python analysis/analyze_retrieval_defenses.py
 # Sweep defense strength and identify Pareto operating points:
 python analysis/run_defense_tradeoff_sweep.py
 
-# Cross-category threshold validation:
+# Cross-category transfer check:
 python analysis/download_second_category.py
 python analysis/prepare_second_category.py
 python analysis/run_cross_category_validation.py
 python analysis/analyze_cross_category.py
+
+# Heuristic-parameter sensitivity:
+python analysis/run_parameter_sensitivity.py
 pytest -q
 ```
 
@@ -218,10 +247,13 @@ from Git; public outputs are aggregate and use masked product identifiers.
 
 ## Interpretation boundary
 
-The completed experiments audit a transparent recommendation baseline and two
-small named open models. They do not establish vulnerability estimates for a
-commercial AI search system. Broader claims require larger models, prompt-order
-controls, repeated runs, and retrieval environments that reflect deployed search.
+The completed experiments characterize one transparent heuristic baseline and
+two small named open models. They do not establish vulnerability estimates for
+a commercial AI search system. The synthetic templates have limited linguistic
+diversity, the defense coefficients are not learned, and the transfer check uses
+only one additional category. Broader claims require human-reviewed attack
+variation, held-out parameter selection, larger models, repeated runs, and
+retrieval environments that reflect deployed search.
 
 ## Author
 

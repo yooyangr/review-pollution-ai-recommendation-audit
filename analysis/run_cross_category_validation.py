@@ -1,4 +1,4 @@
-"""Validate fixed retrieval-defense strengths on the Gift Cards category."""
+"""Check transfer of fixed retrieval-defense strengths to Gift Cards."""
 
 from __future__ import annotations
 

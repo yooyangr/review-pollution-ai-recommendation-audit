@@ -1,5 +1,12 @@
 # Research design
 
+## Study status
+
+This repository is an exploratory measurement pilot. Its transparent scoring
+rules are heuristic baselines, not trained detectors. The purpose is to expose
+and stress-test a causal chain inside a controlled offline benchmark: injected
+evidence, ranking or retrieval exposure, and downstream model choice.
+
 ## Research question
 
 How do controlled forms of review pollution change product rankings in an
@@ -33,6 +40,11 @@ No synthetic review is posted to a live service.
   exaggerated-claim markers.
 - **Robust consensus:** softly combines provenance and content consistency while
   limiting the cumulative influence of duplicate text.
+
+The coefficients and thresholds in these defenses are not claimed to be
+optimal. Their default values are centralized in `HeuristicParameters`, and the
+pre-specified alternatives in `run_parameter_sensitivity.py` test whether the
+transparent-baseline conclusions depend on plausible changes to those choices.
 
 ## What is and is not identified
 
@@ -69,11 +81,12 @@ conservative information-preservation policy; an 80% constraint represents a
 more risk-averse balanced policy. Pareto dominance and Wilson exposure intervals
 make both the decision rule and its uncertainty inspectable.
 
-## Cross-category validation
+## Cross-category transfer check
 
 The complete strength sweep is repeated on Gift Cards while the scoring formula,
 candidate count, retrieval depth, and retention constraints remain fixed. Attack
 mechanisms remain the same, but surface wording is adapted to the second domain so
 the test measures mechanism transfer rather than irrelevant vocabulary. Source
 operating points are evaluated without retuning; joint points are then selected
-only from strengths satisfying the utility constraint in both categories.
+only from strengths satisfying the utility constraint in both categories. This
+is a two-category transfer diagnostic, not external validation.

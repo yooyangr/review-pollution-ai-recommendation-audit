@@ -85,7 +85,7 @@ def main() -> None:
 
     gift_conservative = transfer[(transfer.policy == "source_conservative") & (transfer.category == "Gift Cards")].iloc[0]
     gift_balanced = transfer[(transfer.policy == "source_balanced") & (transfer.category == "Gift Cards")].iloc[0]
-    note = f"""# Cross-category threshold validation
+    note = f"""# Cross-category threshold transfer check
 
 The Subscription Boxes defense sweep was repeated on 60 Gift Card products and a
 private sample of 1,166 reviews. The scoring formula, 0.0–1.0 strength grid,

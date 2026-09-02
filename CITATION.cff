@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this benchmark code, cite this repository and the source dataset."
-title: "From Review Pollution to AI Recommendations"
+title: "Exploratory Audit of Review Pollution in AI-Assisted Recommendations"
 type: software
 authors:
   - alias: yooyangr
@@ -8,4 +8,3 @@ version: 0.1.0
 date-released: 2026-09-01
 license: MIT
 repository-code: "https://github.com/yooyangr/review-pollution-ai-recommendation-audit"
-

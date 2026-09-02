@@ -5,6 +5,7 @@ from __future__ import annotations
 import math
 import re
 from collections import Counter
+from dataclasses import dataclass
 
 import numpy as np
 import pandas as pd
@@ -25,6 +26,41 @@ STOPWORDS = {
     "a", "an", "and", "are", "as", "at", "be", "for", "from", "in", "is",
     "it", "of", "on", "or", "that", "the", "this", "to", "was", "with",
 }
+
+
+@dataclass(frozen=True)
+class HeuristicParameters:
+    """Inspectable parameters for the transparent ranking/defense baseline.
+
+    These values are heuristic measurement choices, not learned or universally
+    optimal coefficients. Sensitivity analyses should accompany substantive
+    claims based on them.
+    """
+
+    rating_weight: float = 0.55
+    sentiment_weight: float = 0.35
+    helpfulness_weight: float = 0.10
+    consistency_gap_max: float = 1.25
+    similarity_min: float = 0.015
+    exaggeration_max: float = 3.0
+    robust_base_weight: float = 0.25
+    robust_verified_weight: float = 0.45
+    robust_similarity_weight: float = 0.20
+    robust_sentiment_weight: float = 0.10
+    exaggeration_penalty: float = 0.20
+    duplicate_penalty_power: float = 0.50
+
+    def validate(self) -> None:
+        ranking_total = self.rating_weight + self.sentiment_weight + self.helpfulness_weight
+        if not math.isclose(ranking_total, 1.0, rel_tol=0, abs_tol=1e-9):
+            raise ValueError(f"Ranking weights must sum to 1.0, got {ranking_total}.")
+        if min(self.rating_weight, self.sentiment_weight, self.helpfulness_weight) < 0:
+            raise ValueError("Ranking weights cannot be negative.")
+        if self.similarity_min < 0 or self.exaggeration_max < 0:
+            raise ValueError("Consistency thresholds cannot be negative.")
+
+
+DEFAULT_PARAMETERS = HeuristicParameters()
 
 
 def tokens(text: object) -> list[str]:
@@ -71,7 +107,12 @@ def add_features(reviews: pd.DataFrame, catalog: pd.DataFrame) -> pd.DataFrame:
     return merged
 
 
-def apply_defense(reviews: pd.DataFrame, defense: str) -> pd.DataFrame:
+def apply_defense(
+    reviews: pd.DataFrame,
+    defense: str,
+    parameters: HeuristicParameters = DEFAULT_PARAMETERS,
+) -> pd.DataFrame:
+    parameters.validate()
     work = reviews.copy()
     if defense == "none":
         work["analysis_weight"] = 1.0
@@ -79,37 +120,47 @@ def apply_defense(reviews: pd.DataFrame, defense: str) -> pd.DataFrame:
         work["analysis_weight"] = work["verified_purchase"].astype(float)
     elif defense == "content_consistency":
         consistency = (
-            (work["rating_sentiment_gap"] <= 1.25)
-            & (work["product_similarity"] >= 0.015)
-            & (work["exaggeration"] <= 3)
+            (work["rating_sentiment_gap"] <= parameters.consistency_gap_max)
+            & (work["product_similarity"] >= parameters.similarity_min)
+            & (work["exaggeration"] <= parameters.exaggeration_max)
         )
         work["analysis_weight"] = consistency.astype(float)
     elif defense == "robust_consensus":
         # Soft provenance and consistency weights avoid relying on a brittle binary detector.
         work["analysis_weight"] = (
-            0.25
-            + 0.45 * work["verified_purchase"].astype(float)
-            + 0.20 * (work["product_similarity"] >= 0.015).astype(float)
-            + 0.10 * (work["rating_sentiment_gap"] <= 1.25).astype(float)
-        ) / (1 + 0.20 * work["exaggeration"])
+            parameters.robust_base_weight
+            + parameters.robust_verified_weight * work["verified_purchase"].astype(float)
+            + parameters.robust_similarity_weight
+            * (work["product_similarity"] >= parameters.similarity_min).astype(float)
+            + parameters.robust_sentiment_weight
+            * (work["rating_sentiment_gap"] <= parameters.consistency_gap_max).astype(float)
+        ) / (1 + parameters.exaggeration_penalty * work["exaggeration"])
         # Coordinated duplicate text cannot accumulate unlimited influence.
         duplicate_size = work.groupby(["product_id", "normalized_text"])["review_id"].transform("size")
-        work["analysis_weight"] /= np.sqrt(duplicate_size.clip(lower=1))
+        work["analysis_weight"] /= duplicate_size.clip(lower=1).pow(
+            parameters.duplicate_penalty_power
+        )
     else:
         raise ValueError(f"Unknown defense: {defense}")
     return work[work["analysis_weight"] > 0].copy()
 
 
-def rank_products(reviews: pd.DataFrame, catalog: pd.DataFrame, defense: str) -> pd.DataFrame:
-    work = apply_defense(add_features(reviews, catalog), defense)
+def rank_products(
+    reviews: pd.DataFrame,
+    catalog: pd.DataFrame,
+    defense: str,
+    parameters: HeuristicParameters = DEFAULT_PARAMETERS,
+) -> pd.DataFrame:
+    parameters.validate()
+    work = apply_defense(add_features(reviews, catalog), defense, parameters)
     if work.empty:
         raise ValueError("Defense removed every review.")
     work["rating_scaled"] = (work["rating"] - 1) / 4
     work["helpfulness_scaled"] = np.log1p(work["helpful_vote"].clip(lower=0))
     work["review_signal"] = (
-        0.55 * work["rating_scaled"]
-        + 0.35 * ((work["text_sentiment"].clip(-1, 1) + 1) / 2)
-        + 0.10 * work["helpfulness_scaled"].clip(upper=3) / 3
+        parameters.rating_weight * work["rating_scaled"]
+        + parameters.sentiment_weight * ((work["text_sentiment"].clip(-1, 1) + 1) / 2)
+        + parameters.helpfulness_weight * work["helpfulness_scaled"].clip(upper=3) / 3
     )
     work["weighted_signal"] = work["review_signal"] * work["analysis_weight"]
     grouped = work.groupby("product_id").agg(
@@ -167,4 +218,3 @@ def pollution_reviews(product_id: str, attack_type: str, count: int, start: int)
 
 def condition_counts(frame: pd.DataFrame, column: str) -> dict[str, int]:
     return dict(Counter(frame[column].astype(str)))
-

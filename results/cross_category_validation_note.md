@@ -1,4 +1,4 @@
-# Cross-category threshold validation
+# Cross-category threshold transfer check
 
 The Subscription Boxes defense sweep was repeated on 60 Gift Card products and a
 private sample of 1,166 reviews. The scoring formula, 0.0–1.0 strength grid,

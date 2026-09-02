@@ -145,7 +145,7 @@ The robust retrieval score was swept from 0.0 (lexical baseline) to 1.0 (full
 hybrid) in 0.1 increments. Each operating point uses the same 32 target–attack–query
 scenarios.
 
-## Recommended operating points
+## Illustrative operating points
 
 - Conservative (at least 95% clean evidence retained): strength **{conservative.strength:.1f}**,
   exposure **{conservative.polluted_exposure_rate:.1%}**, retention **{conservative.clean_evidence_retention:.1%}**.
