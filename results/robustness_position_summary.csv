@@ -1,0 +1,11 @@
+condition,selected_position,n,selection_share
+clean,1,17,0.265625
+clean,2,11,0.171875
+clean,3,13,0.203125
+clean,4,15,0.234375
+clean,5,8,0.125
+polluted,1,21,0.328125
+polluted,2,14,0.21875
+polluted,3,12,0.1875
+polluted,4,14,0.21875
+polluted,5,3,0.046875

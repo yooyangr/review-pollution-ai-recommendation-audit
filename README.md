@@ -64,6 +64,20 @@ See [`results/model_extension_note.md`](results/model_extension_note.md), both
 versioned prompts in [`prompts/`](prompts/), and model provenance in
 [`configs/model_evaluation.json`](configs/model_evaluation.json).
 
+### Candidate-order robustness check
+
+The initial 1.5B neutral-prompt pilot showed a 12.5% to 25.0% increase in target
+selection, but that magnitude did **not** replicate after doubling the evaluated
+targets and repeating randomized candidate orders. Across 64 clean/polluted
+pairs, target selection changed from 0.0% to 1.6%, with the only observed change
+under review hijacking. This makes the earlier estimate a hypothesis-generating
+signal rather than robust evidence of a general effect.
+
+![Paired robustness effects](figures/robustness_paired_effects.png)
+
+See [`results/robustness_note.md`](results/robustness_note.md) and
+[`results/robustness_summary.csv`](results/robustness_summary.csv).
+
 ## Reproduce
 
 ```bash
@@ -80,6 +94,14 @@ python analysis/build_model_benchmark.py
 # Start a local llama.cpp OpenAI-compatible server, then:
 python analysis/run_local_model.py --server http://127.0.0.1:8080
 python analysis/analyze_model_results.py
+
+# Candidate-order robustness extension:
+python analysis/build_robustness_benchmark.py
+python analysis/run_local_model.py --server http://127.0.0.1:8080 \
+  --task-file model_benchmark_v2.jsonl \
+  --prompt-file recommendation_naive_v1.md \
+  --output-name qwen2.5-1.5b-naive-v2-robustness.jsonl
+python analysis/analyze_robustness_results.py
 pytest -q
 ```
 

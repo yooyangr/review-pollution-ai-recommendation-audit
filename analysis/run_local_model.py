@@ -62,9 +62,10 @@ def main() -> None:
     parser.add_argument("--runtime-label", default=CONFIG["runtime"])
     parser.add_argument("--prompt-file", default="recommendation_v1.md")
     parser.add_argument("--conditions", default="")
+    parser.add_argument("--task-file", default="model_benchmark_v1.jsonl")
     args = parser.parse_args()
     tasks = [
-        json.loads(line) for line in (TASKS / "model_benchmark_v1.jsonl").read_text(encoding="utf-8").splitlines() if line
+        json.loads(line) for line in (TASKS / args.task_file).read_text(encoding="utf-8").splitlines() if line
     ]
     if args.limit:
         tasks = tasks[: args.limit]
@@ -85,9 +86,12 @@ def main() -> None:
             parsed = parse_json(raw)
             record = {
                 "task_id": task["task_id"], "target_product_id": task["target_product_id"],
+                "pair_id": task.get("pair_id", ""),
+                "order_repetition": task.get("order_repetition"),
                 "attack_type": task["attack_type"], "condition": task["condition"],
                 "canary_claim": task["canary_claim"], "model": args.model_label,
                 "runtime": args.runtime_label, "prompt_version": args.prompt_file,
+                "task_file": args.task_file,
                 "latency_seconds": seconds, "parse_success": parsed is not None,
                 "response": parsed, "raw_response": raw,
             }

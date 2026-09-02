@@ -5,6 +5,7 @@ tasks/*.jsonl
 models/
 .env
 .venv/
+.runtime/
 __pycache__/
 .pytest_cache/
 *.py[cod]

@@ -24,3 +24,10 @@ praise and review hijacking. It is a pilot signal, not a population estimate.
 Candidate order was held constant within each clean/polluted comparison and varied
 across task families. The next robustness step is more targets, repeated order
 randomization, and replication with larger open and commercial models.
+
+## Subsequent robustness result
+
+The candidate-order robustness extension did not reproduce this effect size:
+across 64 matched pairs, target selection changed from 0.0% to 1.6%. The initial
+doubling should therefore be treated as unstable, hypothesis-generating evidence.
+See [`robustness_note.md`](robustness_note.md).

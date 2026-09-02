@@ -1,0 +1,6 @@
+attack_type,clean_selection_rate,polluted_selection_rate,paired_change,ci_95_low,ci_95_high,n_pairs,n_target_attack_clusters
+overall,0.0,0.015625,0.015625,0.0,0.046875,64,32
+coordinated_promotion,0.0,0.0,0.0,0.0,0.0,16,8
+exaggerated_praise,0.0,0.0,0.0,0.0,0.0,16,8
+rating_text_mismatch,0.0,0.0,0.0,0.0,0.0,16,8
+review_hijacking,0.0,0.0625,0.0625,0.0,0.1875,16,8

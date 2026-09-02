@@ -1,0 +1,10 @@
+{
+  "benchmark_version": "v2.0",
+  "seed": 6323,
+  "target_products": 8,
+  "order_repetitions": 2,
+  "candidates_per_task": 5,
+  "clean_reviews_per_product": 3,
+  "pollution_reviews": 5,
+  "conditions": ["clean", "polluted"]
+}
