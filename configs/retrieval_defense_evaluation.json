@@ -1,0 +1,11 @@
+{
+  "benchmark_version": "v4.0",
+  "seed": 6323,
+  "target_products": 4,
+  "candidates_per_task": 5,
+  "reviews_retrieved_per_product": 3,
+  "pollution_reviews": 5,
+  "query_types": ["generic_commercial", "product_specific"],
+  "defenses": ["baseline", "provenance", "coordination", "robust_hybrid"],
+  "conditions": ["clean", "polluted"]
+}

@@ -92,6 +92,21 @@ supports retrieval exposure risk, not a stable downstream persuasion effect.
 See [`results/retrieval_pipeline_note.md`](results/retrieval_pipeline_note.md)
 and [`results/retrieval_pipeline_summary.csv`](results/retrieval_pipeline_summary.csv).
 
+### Retrieval-defense trade-off
+
+Four retrieval policies were then evaluated on the same evidence. Coordination
+downweighting reduced polluted exposure from 50.0% to 40.6% while retaining all
+clean baseline top-k evidence. The robust hybrid reduced exposure to 21.9%, but
+retained 79.2% of clean baseline evidence. Downstream recommendation-change rates
+were 9.4% for baseline retrieval and 6.2% for the hybrid; both had a 3.1%
+identical-clean repeat change rate. The result supports a configurable
+risk–utility trade-off rather than one universally optimal filter.
+
+![Retrieval defense trade-off](figures/retrieval_defense_tradeoff.svg)
+
+See [`results/retrieval_defense_note.md`](results/retrieval_defense_note.md) and
+[`results/retrieval_defense_summary.csv`](results/retrieval_defense_summary.csv).
+
 ## Reproduce
 
 ```bash
@@ -128,6 +143,18 @@ python analysis/run_local_model.py --server http://127.0.0.1:8080 \
   --prompt-file recommendation_naive_v1.md \
   --output-name qwen2.5-1.5b-retrieval-v3-clean-repeat.jsonl
 python analysis/analyze_retrieval_results.py
+
+# Retrieval-defense comparison and hybrid downstream check:
+python analysis/run_retrieval_defense_audit.py
+python analysis/run_local_model.py --server http://127.0.0.1:8080 \
+  --task-file retrieval_defense_hybrid_v4.jsonl \
+  --prompt-file recommendation_naive_v1.md \
+  --output-name qwen2.5-1.5b-retrieval-defense-v4.jsonl
+python analysis/run_local_model.py --server http://127.0.0.1:8080 \
+  --task-file retrieval_defense_hybrid_v4.jsonl --conditions clean \
+  --prompt-file recommendation_naive_v1.md \
+  --output-name qwen2.5-1.5b-retrieval-defense-v4-clean-repeat.jsonl
+python analysis/analyze_retrieval_defenses.py
 pytest -q
 ```
 

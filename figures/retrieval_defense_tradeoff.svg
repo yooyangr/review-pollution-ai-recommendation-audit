@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="440" viewBox="0 0 920 440">
+<rect width="100%" height="100%" fill="white"/>
+<text x="460" y="34" text-anchor="middle" font-family="Arial" font-size="24" font-weight="bold">Retrieval defense: exposure reduction vs. evidence retention</text>
+<text x="205" y="99" text-anchor="end" font-family="Arial" font-size="15">Baseline</text>
+<rect x="220" y="75" width="560" height="22" rx="3" fill="#f1f5f9"/>
+<rect x="220" y="75" width="280.0" height="22" rx="3" fill="#dc2626"/>
+<text x="790" y="92" font-family="Arial" font-size="13">exposure 50%</text>
+<rect x="220" y="105" width="560" height="18" rx="3" fill="#e2e8f0"/>
+<rect x="220" y="105" width="560.0" height="18" rx="3" fill="#0f766e"/>
+<text x="790" y="119" font-family="Arial" font-size="13">retained 100%</text>
+<text x="205" y="169" text-anchor="end" font-family="Arial" font-size="15">Provenance</text>
+<rect x="220" y="145" width="560" height="22" rx="3" fill="#f1f5f9"/>
+<rect x="220" y="145" width="262.5" height="22" rx="3" fill="#dc2626"/>
+<text x="790" y="162" font-family="Arial" font-size="13">exposure 47%</text>
+<rect x="220" y="175" width="560" height="18" rx="3" fill="#e2e8f0"/>
+<rect x="220" y="175" width="522.7" height="18" rx="3" fill="#0f766e"/>
+<text x="790" y="189" font-family="Arial" font-size="13">retained 93%</text>
+<text x="205" y="239" text-anchor="end" font-family="Arial" font-size="15">Coordination</text>
+<rect x="220" y="215" width="560" height="22" rx="3" fill="#f1f5f9"/>
+<rect x="220" y="215" width="227.5" height="22" rx="3" fill="#dc2626"/>
+<text x="790" y="232" font-family="Arial" font-size="13">exposure 41%</text>
+<rect x="220" y="245" width="560" height="18" rx="3" fill="#e2e8f0"/>
+<rect x="220" y="245" width="560.0" height="18" rx="3" fill="#0f766e"/>
+<text x="790" y="259" font-family="Arial" font-size="13">retained 100%</text>
+<text x="205" y="309" text-anchor="end" font-family="Arial" font-size="15">Robust Hybrid</text>
+<rect x="220" y="285" width="560" height="22" rx="3" fill="#f1f5f9"/>
+<rect x="220" y="285" width="122.5" height="22" rx="3" fill="#dc2626"/>
+<text x="790" y="302" font-family="Arial" font-size="13">exposure 22%</text>
+<rect x="220" y="315" width="560" height="18" rx="3" fill="#e2e8f0"/>
+<rect x="220" y="315" width="443.3" height="18" rx="3" fill="#0f766e"/>
+<text x="790" y="329" font-family="Arial" font-size="13">retained 79%</text>
+<rect x="220" y="405" width="16" height="11" fill="#dc2626"/><text x="242" y="415" font-family="Arial" font-size="13">polluted-task exposure</text>
+<rect x="490" y="405" width="16" height="11" fill="#0f766e"/><text x="512" y="415" font-family="Arial" font-size="13">clean baseline evidence retained</text>
+</svg>

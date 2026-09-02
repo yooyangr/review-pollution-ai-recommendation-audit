@@ -50,3 +50,12 @@ for either a generic commercial-intent query or a product-specific query. Clean
 and polluted evidence packets retain the same query and candidate order. An
 identical-clean repeat estimates model-output instability, preventing ordinary
 run-to-run variation from being mislabeled as a pollution effect.
+
+## Retrieval-defense extension
+
+Four policies expose the risk–utility trade-off: lexical relevance alone,
+provenance reranking, coordination-aware duplicate downweighting, and a robust
+hybrid combining provenance and content signals. Defense quality is evaluated on
+both synthetic-review exposure and retention of clean baseline top-k evidence.
+The least aggressive policy may be preferable when preserving evidence diversity
+matters more than maximum filtering, so no defense is labeled universally best.

@@ -1,0 +1,5 @@
+defense,polluted_exposure_rate,mean_synthetic_reviews,polluted_verified_share,clean_evidence_retention,clean_verified_share,exposure_reduction_vs_baseline
+baseline,0.5,1.25,0.8125,1.0,0.875,0.0
+provenance,0.46875,1.1875,0.8541666666666666,0.9333333333333332,0.9249999999999999,0.03125
+coordination,0.40625,0.90625,0.83125,1.0,0.875,0.09375
+robust_hybrid,0.21875,0.34375,0.9541666666666666,0.7916666666666666,0.9666666666666667,0.28125
