@@ -122,6 +122,21 @@ not universal thresholds.
 See [`results/defense_tradeoff_note.md`](results/defense_tradeoff_note.md) and
 [`results/defense_tradeoff_curve.csv`](results/defense_tradeoff_curve.csv).
 
+### Cross-category threshold validation
+
+The same defense formula and strength grid were applied to a second category:
+60 Gift Card products and 1,166 sampled reviews. The exposure and retention
+curves were directionally similar across categories (correlations 0.83 and 0.96),
+but the Subscription Boxes thresholds did not preserve their stated utility
+constraints. Strength 0.3 retained 91.7% rather than 95% of Gift Card clean
+evidence; strength 0.9 retained 78.3% rather than 80%. Joint operating points
+shifted to 0.1 for the conservative policy and 0.7 for the balanced policy.
+
+![Cross-category defense transfer](figures/cross_category_defense_transfer.svg)
+
+See [`results/cross_category_validation_note.md`](results/cross_category_validation_note.md)
+and [`results/cross_category_threshold_transfer.csv`](results/cross_category_threshold_transfer.csv).
+
 ## Reproduce
 
 ```bash
@@ -173,6 +188,12 @@ python analysis/analyze_retrieval_defenses.py
 
 # Sweep defense strength and identify Pareto operating points:
 python analysis/run_defense_tradeoff_sweep.py
+
+# Cross-category threshold validation:
+python analysis/download_second_category.py
+python analysis/prepare_second_category.py
+python analysis/run_cross_category_validation.py
+python analysis/analyze_cross_category.py
 pytest -q
 ```
 

@@ -1,0 +1,5 @@
+policy,strength,category,polluted_exposure_rate,clean_evidence_retention,retention_constraint,constraint_met
+source_conservative,0.3,Subscription Boxes,0.4375,0.95,0.95,True
+source_conservative,0.3,Gift Cards,0.375,0.9166666666666669,0.95,False
+source_balanced,0.9,Subscription Boxes,0.25,0.8,0.8,True
+source_balanced,0.9,Gift Cards,0.25,0.7833333333333333,0.8,False

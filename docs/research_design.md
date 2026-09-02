@@ -68,3 +68,12 @@ explicit clean-evidence retention constraints. A 95% constraint represents a
 conservative information-preservation policy; an 80% constraint represents a
 more risk-averse balanced policy. Pareto dominance and Wilson exposure intervals
 make both the decision rule and its uncertainty inspectable.
+
+## Cross-category validation
+
+The complete strength sweep is repeated on Gift Cards while the scoring formula,
+candidate count, retrieval depth, and retention constraints remain fixed. Attack
+mechanisms remain the same, but surface wording is adapted to the second domain so
+the test measures mechanism transfer rather than irrelevant vocabulary. Source
+operating points are evaluated without retuning; joint points are then selected
+only from strengths satisfying the utility constraint in both categories.
