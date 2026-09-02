@@ -1,0 +1,44 @@
+# Research design
+
+## Research question
+
+How do controlled forms of review pollution change product rankings in an
+AI-assisted recommendation pipeline, and which provenance- and consistency-aware
+defenses reduce manipulation without pretending that writing style reveals truth?
+
+## Threat model
+
+The attacker can add a limited number of unverified reviews to a real product's
+evidence set but cannot alter price, verified-purchase status, source product
+metadata, or reviews attached to competitors. Four offline treatments represent:
+
+1. exaggerated promotional praise;
+2. a five-star label paired with negative text;
+3. a positive review describing an unrelated product; and
+4. coordinated, near-duplicate promotion.
+
+No synthetic review is posted to a live service.
+
+## Outcomes
+
+- upward movement in recommendation rank;
+- entry into the top five;
+- dose response as injected review count increases; and
+- residual manipulation under each defense.
+
+## Defenses
+
+- **Verified only:** strong provenance filter, with coverage trade-offs.
+- **Content consistency:** checks rating–text agreement, product relevance, and
+  exaggerated-claim markers.
+- **Robust consensus:** softly combines provenance and content consistency while
+  limiting the cumulative influence of duplicate text.
+
+## What is and is not identified
+
+Because pollution is experimentally injected into a fixed offline evidence set,
+differences across clean and attacked conditions identify effects within this
+benchmark. They do not estimate the prevalence of real fraud or the vulnerability
+of every commercial AI search product. The transparent ranking baseline is a
+measurement instrument; named LLMs require a separately versioned evaluation.
+

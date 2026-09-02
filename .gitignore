@@ -1,0 +1,8 @@
+data/raw/
+data/processed/private_*.csv
+results/raw_model_outputs/
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
