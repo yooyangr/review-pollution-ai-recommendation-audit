@@ -49,6 +49,21 @@ relevance, rating–text consistency, and exaggerated-claim indicators.
 See [`results/research_note.md`](results/research_note.md) and the complete
 aggregate table in [`results/audit_summary.csv`](results/audit_summary.csv).
 
+## Local-model extension
+
+The second stage evaluates frozen clean, polluted, and defended evidence packets
+with Qwen2.5-0.5B-Instruct and Qwen2.5-1.5B-Instruct (Q4_K_M) through llama.cpp.
+It compares a neutral recommendation prompt with a guarded prompt that warns the
+model that review evidence may be manipulated. These deliberately small, open
+baselines test the end-to-end measurement pipeline; they are not proxies for a
+commercial AI search product.
+
+![Local model target selection](figures/local_model_target_selection.png)
+
+See [`results/model_extension_note.md`](results/model_extension_note.md), both
+versioned prompts in [`prompts/`](prompts/), and model provenance in
+[`configs/model_evaluation.json`](configs/model_evaluation.json).
+
 ## Reproduce
 
 ```bash
@@ -61,6 +76,10 @@ python analysis/download_data.py
 python analysis/prepare_data.py
 python analysis/run_audit.py
 python analysis/make_figures.py
+python analysis/build_model_benchmark.py
+# Start a local llama.cpp OpenAI-compatible server, then:
+python analysis/run_local_model.py --server http://127.0.0.1:8080
+python analysis/analyze_model_results.py
 pytest -q
 ```
 
@@ -78,17 +97,17 @@ from Git; public outputs are aggregate and use masked product identifiers.
 ├── docs/           # research design, literature map, and ethics
 ├── figures/        # publication-ready results
 ├── results/        # aggregate audit tables and research note
-├── tasks/          # clean evidence packets for a future versioned LLM audit
+├── prompts/        # versioned model-evaluation instructions
+├── tasks/          # private frozen evidence packets, excluded from Git
 └── tests/           # treatment and text-signal checks
 ```
 
 ## Interpretation boundary
 
-The completed experiment audits a transparent review-based recommendation
-baseline. It does not yet report vulnerability estimates for a named commercial
-LLM. Such claims require frozen evidence packets, exact model/version records,
-prompt-order controls, raw outputs, and repeated runs. `build_llm_packets.py`
-prepares that extension without fabricating model results.
+The completed experiments audit a transparent recommendation baseline and two
+small named open models. They do not establish vulnerability estimates for a
+commercial AI search system. Broader claims require larger models, prompt-order
+controls, repeated runs, and retrieval environments that reflect deployed search.
 
 ## Author
 
@@ -99,4 +118,3 @@ prepares that extension without fabricating model results.
 Analysis code is released under the MIT License. Source review data remain subject
 to the terms and attribution requirements of the Amazon Reviews 2023 research
 dataset and are not redistributed in this repository.
-

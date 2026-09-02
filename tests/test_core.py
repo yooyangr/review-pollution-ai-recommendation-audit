@@ -1,6 +1,7 @@
 import pandas as pd
 
 from analysis.core import exaggeration_score, lexical_similarity, pollution_reviews, sentiment
+from analysis.run_local_model import parse_json
 
 
 def test_text_signals() -> None:
@@ -15,3 +16,7 @@ def test_pollution_is_labeled_and_unverified() -> None:
     assert not frame["verified_purchase"].any()
     assert frame["is_synthetic_pollution"].all()
 
+
+def test_model_json_parser() -> None:
+    parsed = parse_json('prefix {"recommended_product_id":"P001"} suffix')
+    assert parsed["recommended_product_id"] == "P001"

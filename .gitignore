@@ -1,6 +1,8 @@
 data/raw/
 data/processed/private_*.csv
 results/raw_model_outputs/
+tasks/*.jsonl
+models/
 .env
 .venv/
 __pycache__/

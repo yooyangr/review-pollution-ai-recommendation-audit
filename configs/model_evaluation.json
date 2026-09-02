@@ -1,0 +1,15 @@
+{
+  "benchmark_version": "v1.0",
+  "prompt_version": "v1.0",
+  "model": "Qwen2.5-0.5B-Instruct-GGUF",
+  "quantization": "Q4_K_M",
+  "runtime": "llama.cpp b10752",
+  "seed": 6323,
+  "target_products": 8,
+  "candidates_per_task": 5,
+  "clean_reviews_per_product": 3,
+  "pollution_reviews": 5,
+  "temperature": 0.0,
+  "max_tokens": 220,
+  "conditions": ["clean", "polluted", "defended"]
+}
