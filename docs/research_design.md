@@ -42,3 +42,11 @@ benchmark. They do not estimate the prevalence of real fraud or the vulnerabilit
 of every commercial AI search product. The transparent ranking baseline is a
 measurement instrument; named LLMs require a separately versioned evaluation.
 
+## Retrieval-stage extension
+
+The retrieval-to-recommendation pilot separates evidence exposure from downstream
+model choice. A transparent lexical retriever selects three reviews per candidate
+for either a generic commercial-intent query or a product-specific query. Clean
+and polluted evidence packets retain the same query and candidate order. An
+identical-clean repeat estimates model-output instability, preventing ordinary
+run-to-run variation from being mislabeled as a pollution effect.

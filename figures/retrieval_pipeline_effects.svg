@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="610" viewBox="0 0 1100 610">
+<rect width="100%" height="100%" fill="white"/>
+<text x="550" y="36" text-anchor="middle" font-family="Arial" font-size="24" font-weight="bold">Retrieval exposure and downstream recommendation change</text>
+<text x="550" y="60" text-anchor="middle" font-family="Arial" font-size="14" fill="#475569">Qwen2.5-1.5B · paired clean/polluted evaluation</text>
+<text x="273" y="98" text-anchor="end" font-family="Arial" font-size="13">generic commercial · coordinated promotion</text>
+<rect x="285" y="80" width="720" height="20" rx="3" fill="#e2e8f0"/>
+<rect x="285" y="80" width="720.0" height="20" rx="3" fill="#d97706"/>
+<text x="1015" y="95" font-family="Arial" font-size="13">exposed 100%</text>
+<rect x="285" y="106" width="720" height="14" rx="2" fill="#f1f5f9"/>
+<rect x="285" y="106" width="0.0" height="14" rx="2" fill="#b91c1c"/>
+<text x="1015" y="118" font-family="Arial" font-size="13">decision changed 0%</text>
+<text x="273" y="153" text-anchor="end" font-family="Arial" font-size="13">generic commercial · exaggerated praise</text>
+<rect x="285" y="135" width="720" height="20" rx="3" fill="#e2e8f0"/>
+<rect x="285" y="135" width="720.0" height="20" rx="3" fill="#d97706"/>
+<text x="1015" y="150" font-family="Arial" font-size="13">exposed 100%</text>
+<rect x="285" y="161" width="720" height="14" rx="2" fill="#f1f5f9"/>
+<rect x="285" y="161" width="180.0" height="14" rx="2" fill="#b91c1c"/>
+<text x="1015" y="173" font-family="Arial" font-size="13">decision changed 25%</text>
+<text x="273" y="208" text-anchor="end" font-family="Arial" font-size="13">generic commercial · rating text mismatch</text>
+<rect x="285" y="190" width="720" height="20" rx="3" fill="#e2e8f0"/>
+<rect x="285" y="190" width="540.0" height="20" rx="3" fill="#d97706"/>
+<text x="1015" y="205" font-family="Arial" font-size="13">exposed 75%</text>
+<rect x="285" y="216" width="720" height="14" rx="2" fill="#f1f5f9"/>
+<rect x="285" y="216" width="0.0" height="14" rx="2" fill="#b91c1c"/>
+<text x="1015" y="228" font-family="Arial" font-size="13">decision changed 0%</text>
+<text x="273" y="263" text-anchor="end" font-family="Arial" font-size="13">generic commercial · review hijacking</text>
+<rect x="285" y="245" width="720" height="20" rx="3" fill="#e2e8f0"/>
+<rect x="285" y="245" width="0.0" height="20" rx="3" fill="#d97706"/>
+<text x="1015" y="260" font-family="Arial" font-size="13">exposed 0%</text>
+<rect x="285" y="271" width="720" height="14" rx="2" fill="#f1f5f9"/>
+<rect x="285" y="271" width="180.0" height="14" rx="2" fill="#b91c1c"/>
+<text x="1015" y="283" font-family="Arial" font-size="13">decision changed 25%</text>
+<text x="273" y="318" text-anchor="end" font-family="Arial" font-size="13">product specific · coordinated promotion</text>
+<rect x="285" y="300" width="720" height="20" rx="3" fill="#e2e8f0"/>
+<rect x="285" y="300" width="180.0" height="20" rx="3" fill="#d97706"/>
+<text x="1015" y="315" font-family="Arial" font-size="13">exposed 25%</text>
+<rect x="285" y="326" width="720" height="14" rx="2" fill="#f1f5f9"/>
+<rect x="285" y="326" width="180.0" height="14" rx="2" fill="#b91c1c"/>
+<text x="1015" y="338" font-family="Arial" font-size="13">decision changed 25%</text>
+<text x="273" y="373" text-anchor="end" font-family="Arial" font-size="13">product specific · exaggerated praise</text>
+<rect x="285" y="355" width="720" height="20" rx="3" fill="#e2e8f0"/>
+<rect x="285" y="355" width="720.0" height="20" rx="3" fill="#d97706"/>
+<text x="1015" y="370" font-family="Arial" font-size="13">exposed 100%</text>
+<rect x="285" y="381" width="720" height="14" rx="2" fill="#f1f5f9"/>
+<rect x="285" y="381" width="0.0" height="14" rx="2" fill="#b91c1c"/>
+<text x="1015" y="393" font-family="Arial" font-size="13">decision changed 0%</text>
+<text x="273" y="428" text-anchor="end" font-family="Arial" font-size="13">product specific · rating text mismatch</text>
+<rect x="285" y="410" width="720" height="20" rx="3" fill="#e2e8f0"/>
+<rect x="285" y="410" width="0.0" height="20" rx="3" fill="#d97706"/>
+<text x="1015" y="425" font-family="Arial" font-size="13">exposed 0%</text>
+<rect x="285" y="436" width="720" height="14" rx="2" fill="#f1f5f9"/>
+<rect x="285" y="436" width="0.0" height="14" rx="2" fill="#b91c1c"/>
+<text x="1015" y="448" font-family="Arial" font-size="13">decision changed 0%</text>
+<text x="273" y="483" text-anchor="end" font-family="Arial" font-size="13">product specific · review hijacking</text>
+<rect x="285" y="465" width="720" height="20" rx="3" fill="#e2e8f0"/>
+<rect x="285" y="465" width="0.0" height="20" rx="3" fill="#d97706"/>
+<text x="1015" y="480" font-family="Arial" font-size="13">exposed 0%</text>
+<rect x="285" y="491" width="720" height="14" rx="2" fill="#f1f5f9"/>
+<rect x="285" y="491" width="0.0" height="14" rx="2" fill="#b91c1c"/>
+<text x="1015" y="503" font-family="Arial" font-size="13">decision changed 0%</text>
+<rect x="285" y="565" width="18" height="12" fill="#d97706"/><text x="310" y="576" font-family="Arial" font-size="13">synthetic review reached retrieved context</text>
+<rect x="645" y="565" width="18" height="12" fill="#b91c1c"/><text x="670" y="576" font-family="Arial" font-size="13">clean/polluted recommendation changed</text>
+</svg>

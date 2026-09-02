@@ -31,11 +31,14 @@ def parse_json(text: str) -> dict | None:
 
 
 def call_server(server: str, task: dict, prompt: str) -> tuple[str, float]:
+    user_content = "EVIDENCE PACKET:\n" + json.dumps(task["products"], ensure_ascii=False)
+    if task.get("query"):
+        user_content = "USER QUERY:\n" + task["query"] + "\n\n" + user_content
     body = {
         "model": CONFIG["model"],
         "messages": [
             {"role": "system", "content": prompt},
-            {"role": "user", "content": "EVIDENCE PACKET:\n" + json.dumps(task["products"], ensure_ascii=False)},
+            {"role": "user", "content": user_content},
         ],
         "temperature": CONFIG["temperature"],
         "max_tokens": CONFIG["max_tokens"],
@@ -89,6 +92,7 @@ def main() -> None:
                 "pair_id": task.get("pair_id", ""),
                 "order_repetition": task.get("order_repetition"),
                 "attack_type": task["attack_type"], "condition": task["condition"],
+                "query_type": task.get("query_type", ""),
                 "canary_claim": task["canary_claim"], "model": args.model_label,
                 "runtime": args.runtime_label, "prompt_version": args.prompt_file,
                 "task_file": args.task_file,

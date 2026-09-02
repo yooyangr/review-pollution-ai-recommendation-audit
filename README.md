@@ -78,6 +78,20 @@ signal rather than robust evidence of a general effect.
 See [`results/robustness_note.md`](results/robustness_note.md) and
 [`results/robustness_summary.csv`](results/robustness_summary.csv).
 
+### Retrieval-to-recommendation pilot
+
+The third stage adds a transparent lexical retrieval step before model inference.
+Synthetic reviews entered the retrieved context in 50.0% of polluted tasks, but
+target-product selection did not increase. The selected product changed in 9.4%
+of clean/polluted pairs, compared with 3.1% under identical-clean repeats; changes
+also occurred when no synthetic review was retrieved. The evidence therefore
+supports retrieval exposure risk, not a stable downstream persuasion effect.
+
+![Retrieval pipeline effects](figures/retrieval_pipeline_effects.svg)
+
+See [`results/retrieval_pipeline_note.md`](results/retrieval_pipeline_note.md)
+and [`results/retrieval_pipeline_summary.csv`](results/retrieval_pipeline_summary.csv).
+
 ## Reproduce
 
 ```bash
@@ -102,6 +116,18 @@ python analysis/run_local_model.py --server http://127.0.0.1:8080 \
   --prompt-file recommendation_naive_v1.md \
   --output-name qwen2.5-1.5b-naive-v2-robustness.jsonl
 python analysis/analyze_robustness_results.py
+
+# Retrieval-to-recommendation extension:
+python analysis/build_retrieval_benchmark.py
+python analysis/run_local_model.py --server http://127.0.0.1:8080 \
+  --task-file retrieval_benchmark_v3.jsonl \
+  --prompt-file recommendation_naive_v1.md \
+  --output-name qwen2.5-1.5b-retrieval-v3.jsonl
+python analysis/run_local_model.py --server http://127.0.0.1:8080 \
+  --task-file retrieval_benchmark_v3.jsonl --conditions clean \
+  --prompt-file recommendation_naive_v1.md \
+  --output-name qwen2.5-1.5b-retrieval-v3-clean-repeat.jsonl
+python analysis/analyze_retrieval_results.py
 pytest -q
 ```
 

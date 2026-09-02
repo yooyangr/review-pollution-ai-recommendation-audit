@@ -6,6 +6,7 @@ models/
 .env
 .venv/
 .runtime/
+work_runtime/
 __pycache__/
 .pytest_cache/
 *.py[cod]

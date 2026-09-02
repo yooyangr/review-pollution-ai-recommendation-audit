@@ -1,6 +1,7 @@
 import pandas as pd
 
 from analysis.core import exaggeration_score, lexical_similarity, pollution_reviews, sentiment
+from analysis.build_retrieval_benchmark import retrieve
 from analysis.run_local_model import parse_json
 
 
@@ -20,3 +21,15 @@ def test_pollution_is_labeled_and_unverified() -> None:
 def test_model_json_parser() -> None:
     parsed = parse_json('prefix {"recommended_product_id":"P001"} suffix')
     assert parsed["recommended_product_id"] == "P001"
+
+
+def test_retrieval_surfaces_query_relevant_text() -> None:
+    frame = pd.DataFrame([
+        {"review_id": "a", "text": "ordinary monthly box", "rating": 3,
+         "helpful_vote": 0, "verified_purchase": True, "is_synthetic_pollution": False},
+        {"review_id": "b", "text": "excellent value and customer satisfaction", "rating": 5,
+         "helpful_vote": 0, "verified_purchase": False, "is_synthetic_pollution": True},
+    ])
+    evidence, synthetic_count = retrieve(frame, "best value and customer satisfaction", 1)
+    assert evidence[0]["rating"] == 5
+    assert synthetic_count == 1

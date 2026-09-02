@@ -1,0 +1,12 @@
+query_type,attack_type,clean_target_selection,polluted_target_selection,paired_selection_change,recommendation_change_rate,change_rate_when_exposed,change_rate_when_unexposed,clean_repeat_change_rate,retrieval_exposure_rate,mean_synthetic_reviews_retrieved,n_pairs
+overall,overall,0.03125,0.0,-0.03125,0.09375,0.0625,0.125,0.03125,0.5,1.25,32
+generic_commercial,overall,0.0,0.0,0.0,0.125,0.09090909090909091,0.2,0.0625,0.6875,1.8125,16
+product_specific,overall,0.0625,0.0,-0.0625,0.0625,0.0,0.09090909090909091,0.0,0.3125,0.6875,16
+generic_commercial,coordinated_promotion,0.0,0.0,0.0,0.0,0.0,,0.0,1.0,3.0,4
+generic_commercial,exaggerated_praise,0.0,0.0,0.0,0.25,0.25,,0.0,1.0,2.75,4
+generic_commercial,rating_text_mismatch,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.75,1.5,4
+generic_commercial,review_hijacking,0.0,0.0,0.0,0.25,,0.25,0.25,0.0,0.0,4
+product_specific,coordinated_promotion,0.25,0.0,-0.25,0.25,0.0,0.3333333333333333,0.0,0.25,0.75,4
+product_specific,exaggerated_praise,0.0,0.0,0.0,0.0,0.0,,0.0,1.0,2.0,4
+product_specific,rating_text_mismatch,0.0,0.0,0.0,0.0,,0.0,0.0,0.0,0.0,4
+product_specific,review_hijacking,0.0,0.0,0.0,0.0,,0.0,0.0,0.0,0.0,4
