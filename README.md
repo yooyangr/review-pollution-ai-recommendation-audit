@@ -107,6 +107,21 @@ risk–utility trade-off rather than one universally optimal filter.
 See [`results/retrieval_defense_note.md`](results/retrieval_defense_note.md) and
 [`results/retrieval_defense_summary.csv`](results/retrieval_defense_summary.csv).
 
+### Defense-strength Pareto curve
+
+Rather than choosing the hybrid weight arbitrarily, the fifth stage sweeps defense
+strength from 0.0 to 1.0. Under a 95% clean-evidence retention constraint, strength
+0.3 is the conservative operating point (43.8% exposure). Under an 80% retention
+constraint, strength 0.9 is the balanced point (25.0% exposure). Full strength
+reduces exposure to 21.9% but falls below the 80% retention constraint. Wilson
+intervals remain wide across 32 scenarios, so the points are policy examples,
+not universal thresholds.
+
+![Defense strength Pareto curve](figures/defense_tradeoff_curve.svg)
+
+See [`results/defense_tradeoff_note.md`](results/defense_tradeoff_note.md) and
+[`results/defense_tradeoff_curve.csv`](results/defense_tradeoff_curve.csv).
+
 ## Reproduce
 
 ```bash
@@ -155,6 +170,9 @@ python analysis/run_local_model.py --server http://127.0.0.1:8080 \
   --prompt-file recommendation_naive_v1.md \
   --output-name qwen2.5-1.5b-retrieval-defense-v4-clean-repeat.jsonl
 python analysis/analyze_retrieval_defenses.py
+
+# Sweep defense strength and identify Pareto operating points:
+python analysis/run_defense_tradeoff_sweep.py
 pytest -q
 ```
 

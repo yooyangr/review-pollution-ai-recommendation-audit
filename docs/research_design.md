@@ -59,3 +59,12 @@ hybrid combining provenance and content signals. Defense quality is evaluated on
 both synthetic-review exposure and retention of clean baseline top-k evidence.
 The least aggressive policy may be preferable when preserving evidence diversity
 matters more than maximum filtering, so no defense is labeled universally best.
+
+## Operating-point selection
+
+The hybrid defense is swept over eleven strengths rather than fixed after seeing
+one result. Candidate operating points minimize polluted exposure subject to
+explicit clean-evidence retention constraints. A 95% constraint represents a
+conservative information-preservation policy; an 80% constraint represents a
+more risk-averse balanced policy. Pareto dominance and Wilson exposure intervals
+make both the decision rule and its uncertainty inspectable.

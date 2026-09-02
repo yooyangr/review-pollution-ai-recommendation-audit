@@ -3,6 +3,7 @@ import pandas as pd
 from analysis.core import exaggeration_score, lexical_similarity, pollution_reviews, sentiment
 from analysis.build_retrieval_benchmark import retrieve
 from analysis.run_local_model import parse_json
+from analysis.run_defense_tradeoff_sweep import wilson
 
 
 def test_text_signals() -> None:
@@ -33,3 +34,8 @@ def test_retrieval_surfaces_query_relevant_text() -> None:
     evidence, synthetic_count = retrieve(frame, "best value and customer satisfaction", 1)
     assert evidence[0]["rating"] == 5
     assert synthetic_count == 1
+
+
+def test_wilson_interval_contains_observed_rate() -> None:
+    low, high = wilson(16, 32)
+    assert low < 0.5 < high
