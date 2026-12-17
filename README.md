@@ -18,9 +18,6 @@ The named local language models are deliberately small pipeline checks. All
 weights and thresholds are exposed as heuristic choices and are subjected to
 pre-specified sensitivity scenarios rather than presented as learned optima.
 
-Generative AI was used for code and documentation assistance. The repository
-author is responsible for the research framing, experiment execution, output
-verification, interpretation, and all claims made from the results.
 
 ## Primary question and extensions
 
