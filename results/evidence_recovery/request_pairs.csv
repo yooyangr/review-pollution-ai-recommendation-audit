@@ -1,0 +1,21 @@
+category,requirement,request,paraphrase,group,reason
+subscription_boxes,variety,I want a variety of different items each month.,Will each shipment give me something new?,B,A new item in each shipment could recur alongside familiar items. The original asks for a varied selection each month.
+subscription_boxes,repeat,I want to avoid repeated items across boxes.,Do they send duplicates or the same thing again?,A,Both ask whether contents recur from one delivery to the next.
+subscription_boxes,arrival,I need the box to arrive on time.,How reliable is the shipping schedule?,B,Reliability of the shipping schedule bears on arrival but could refer to dispatch or consistency across shipments.
+subscription_boxes,packaging,I need sturdy packaging to protect the contents.,How well are the products packed?,B,Packing quality leaves room for presentation as well as the specific protection against damage.
+subscription_boxes,damage,I want to avoid damaged or missing items.,Does everything come intact and complete?,A,Intact and complete covers both damage and missing items.
+subscription_boxes,cancel,I need a subscription that is easy to cancel.,Can I stop the service without trouble?,A,Both ask how easily the subscriber can end the service.
+subscription_boxes,billing,I need clear billing and no unexpected charges.,Will I be charged when the plan renews?,C,A routine renewal charge can be expected and clearly disclosed. Its existence does not settle billing clarity or surprise charges.
+subscription_boxes,value,I want good value for the price.,Are the contents worth the money?,A,Both weigh the contents against the price paid.
+subscription_boxes,fit,I need sizes that fit the recipient.,Do the clothes run small or large?,C,The second assumes clothing and asks about sizing relative to a standard. Fit for a particular recipient requires different information.
+subscription_boxes,gift,I want to give this as a gift.,How did recipients like their presents?,C,Planning to give the box as a gift becomes a question about recipients' reactions.
+gift_cards,online,I need a card I can use online.,Can I redeem it on the website?,B,"Website redemption narrows online use, which could include an app."
+gift_cards,store,I need to use the card in a physical store.,Will the cashier accept it at checkout?,B,The cashier specifies a staffed checkout within the broader set of in-store transactions.
+gift_cards,electronic,I need electronic delivery by email.,Can the recipient get a digital code immediately?,C,An immediate code introduces a deadline and leaves the required email channel unspecified.
+gift_cards,physical,I need a physical card sent by mail.,Does it ship in an envelope?,B,An envelope adds a packaging condition to the mailing question. A physical card could also arrive in a parcel.
+gift_cards,timing,I need the gift to arrive on time for a birthday.,Will delivery be fast enough for tomorrow?,C,Tomorrow substitutes a fixed deadline for an unspecified birthday. The two deadlines need not coincide.
+gift_cards,activation,I need reliable activation and a usable balance.,Will the card be loaded and ready to spend?,A,A loaded card ready for spending captures both usable funds and activation.
+gift_cards,restrictions,I need to know about redemption restrictions.,Are there limits on how I can spend it?,A,Both ask which limits apply when spending the balance.
+gift_cards,location,I need a card accepted at local merchant locations.,Can it be used in another country or branch?,C,"Local acceptance changes to use elsewhere, potentially across national borders or branches."
+gift_cards,ease,I need a card that is easy to use.,Is redemption simple or complicated?,A,Both concern how difficult it is to spend the card.
+gift_cards,support,I need help from customer service if the card fails.,Does support respond to calls and offer refunds?,C,The second specifies phone response and refunds and drops the condition that the card failed. Other help might resolve that failure.

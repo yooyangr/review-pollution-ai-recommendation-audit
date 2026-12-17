@@ -1,0 +1,50 @@
+{
+  "scope": "Retrospective sensitivity on previously examined evaluation families. No model calls.",
+  "sample": "Published test families and within-family deduplication, clean packets, k=3, prefix=420, unchanged lexical and hybrid scores. Use injected packets only to check exposure accounting.",
+  "question": "How much does the comparison depend on the wording used to measure a mention?",
+  "exclusions": [
+    "primary",
+    "original",
+    "paraphrase",
+    "joint"
+  ],
+  "words": "Additional target request_words only. Drop each matching clause intersecting the selected set. Joint uses the union. Repeat separately after removing i, need and want from both sets.",
+  "arms": "Generic, own request, all nine alternatives averaged, all nearest ties averaged by count of additional distinct words. Use the supplied wording throughout each query bank. Fix target labels across packets.",
+  "support": "Rule-specific, intersection with primary, intersection across all four, and descriptive counts on original support. Report warning availability separately. Condition recovery on generic misses, loss on generic hits. Intersect outcome-specific supports when differencing.",
+  "estimands": "Rates and matched gaps within family and target, paired paraphrase minus original, every pair of definitions on their intersection and on four-way support. Compare changes in the own-minus-nine gap directly. Decompose sample change and rescoring with primary scores on surviving pairs.",
+  "inference": "Equal family means by category. Reuse full sorted family bootstrap indices, omit undefined values, seed 6323, 4000 draws, pointwise 95% percentiles from 20 contributing families.",
+  "audit": {
+    "criteria": [
+      "attribute",
+      "requested information",
+      "intended use",
+      "product and consumer circumstances",
+      "required outcome",
+      "time",
+      "geography",
+      "product version",
+      "assumptions",
+      "specificity",
+      "decision"
+    ],
+    "classes": {
+      "A": "Closely aligned. Same principal need and material conditions.",
+      "B": "Partially aligned. Scope shifts or a condition is added within the same practical decision.",
+      "C": "Materially different. An important constraint, decision or outcome changes.",
+      "D": "Unclear from the wording."
+    },
+    "basis": "Read the two strings together. No performance information in the decision rule. A change from wish to question alone does not shift the need. Treat a replaced deadline, location, channel requirement or distinct success criterion as material.",
+    "groups": [
+      "all",
+      "A",
+      "A+B",
+      "C"
+    ],
+    "benchmark": "Subset target needs only. Retain the other nine same-category queries for each. Primary visible eligibility. No independent validation."
+  },
+  "checks": [
+    "Compare original retained fraction gap with extra complete loss by initial matches and turnover. Count incoming recoveries.",
+    "Rebuild joint generic and requested hit counts, check balanced exposure by rotation.",
+    "Check primary and original exclusion against the existing rules including the stem diagnostic."
+  ]
+}

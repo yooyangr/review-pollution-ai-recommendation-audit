@@ -1,0 +1,17 @@
+category,evidence,condition,families,pairs,source_reviews,baseline_reviews,retained_reviews,added_reviews,final_reviews
+gift_cards,mention,A,185,309,1275,237,175,9,184
+gift_cards,mention,B,185,309,1275,237,184.333333333,9,193.333333333
+gift_cards,mention,C,185,309,1275,237,175,15.8506403585,190.850640359
+gift_cards,mention,D,185,309,1275,237,184.333333333,15.8506403585,200.183973692
+gift_cards,warning,A,50,74,123,51,36,0,36
+gift_cards,warning,B,50,74,123,51,37.6666666667,0,37.6666666667
+gift_cards,warning,C,50,74,123,51,36,1.51423182723,37.5142318272
+gift_cards,warning,D,50,74,123,51,37.6666666667,1.51423182723,39.1808984939
+subscription_boxes,mention,A,123,301,986,241,193,26,219
+subscription_boxes,mention,B,123,301,986,241,189.666666667,26,215.666666667
+subscription_boxes,mention,C,123,301,986,241,193,23.1147788621,216.114778862
+subscription_boxes,mention,D,123,301,986,241,189.666666667,23.1147788621,212.781445529
+subscription_boxes,warning,A,52,66,154,62,53,7,60
+subscription_boxes,warning,B,52,66,154,62,50.3333333333,7,57.3333333333
+subscription_boxes,warning,C,52,66,154,62,53,3.70609377432,56.7060937743
+subscription_boxes,warning,D,52,66,154,62,50.3333333333,3.70609377432,54.0394271077

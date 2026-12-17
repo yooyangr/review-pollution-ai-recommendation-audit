@@ -98,6 +98,8 @@ Requiring both categories to meet the floors moved the choices to 0.1 and 0.7. I
 
 When I went back to the packets behind the 79.2% figure, I found that the same four competitors appeared beside every target. Counting each target and query once left 120 review positions. The hybrid kept 95. The 25 replacements involved just **eight different reviews**.
 
+Ten distinct reviews filled the openings left by those [eight outgoing reviews](results/retention/historical_overlap.csv).
+
 Two of those reviews accounted for six appearances of warnings about damaged or missing items. All six disappeared. One incoming review mentioned a missing item, but only after character 420. The assistant would never have seen that passage.
 
 I then asked whether keeping the same number of reviews meant keeping the same evidence for different shopping needs. I set aside the original families for development and evaluated retrieval on **25,000 reviews from 511 held-out families**. I kept three slots per family and considered ten requests per category. This comparison ended at retrieval.
@@ -106,6 +108,8 @@ I then asked whether keeping the same number of reviews meant keeping the same e
 | --- | ---: | ---: | ---: |
 | Subscription Boxes (129) | 79.07% | 81.20% | −2.07 [−6.31, 2.38] |
 | Gift Cards (382) | 79.49% | 73.58% | +5.16 [0.56, 9.72] |
+
+The overall column includes every family. On the pairs used for the gap, the [two retention rates](results/retention/gaps.csv) were 79.13% and 81.20% for boxes and 78.74% and 73.58% for cards.
 
 Overall retention counts how many original reviews remained. Mention retention counts only the original reviews that mentioned the requested attribute in the first 420 characters. Only 610 of 5,110 family–request pairs had a visible match in the original three reviews. For the paired gap I used those same pairs for both rates and subtracted mention retention from overall retention. The paired comparison includes 123 box families and 185 card families. I averaged within each family first and resampled whole families 4,000 times within each category.
 
@@ -124,6 +128,42 @@ The retrieval query and the rules I used to identify a match sometimes relied on
 ![Coverage for individual requests with and without the shopper's words in the query](figures/retention/coverage.svg)
 
 [Evidence retention results](results/evidence_retention_note.md) · [Packet reconstruction](docs/retention_replication.md) · [Measures](docs/retention_measures.md) · [Paired estimates](results/retention/gaps.csv) · [Filter settings](results/retention/operating_points.csv) · [Figures](docs/retention_figures.md)
+
+### When did the last mention disappear?
+
+Keeping two of three reviews says little about which two survived. For a shopper worried about a damaged box, the third review might have been the only one that mentioned damage. An incoming review could also describe the same problem.
+
+For each packet that started with a match, I kept the incoming reviews fixed. I then calculated how often the last mention would disappear if I chose uniformly among the original reviews, keeping exactly as many as the hybrid kept. Both columns below use the same initially covered requests within each family.
+
+| Complete loss of coverage | Hybrid | Random retention at the same turnover | Difference in percentage points (95% interval) |
+| --- | ---: | ---: | ---: |
+| Subscription Boxes | 14.49% | 14.13% | +0.36 [−3.37, 4.29] |
+| Gift Cards | 23.60% | 18.48% | +5.12 [0.77, 9.62] |
+
+The gift card result looks familiar for a reason. In 292 of 309 pairs, only one original review mentioned the attribute. Without an incoming match, losing that one review meant losing coverage. The two comparisons gave identical differences in 290 pairs. They tell us much the same thing about these reviews.
+
+Across both categories, incoming reviews restored coverage in eight of the 129 pairs that lost every original match. A larger omission was easy to overlook. Of the 1,901 pairs with a visible source mention missing from the generic hybrid results, 1,780 also lacked one in the generic lexical results. Both methods ranked the source pool.
+
+![Where visible mentions appeared and disappeared across the two generic rankings](figures/evidence_recovery/evidence_flow.svg)
+
+### Did the wording of the request matter?
+
+Adding the shopper's request to the hybrid query restored coverage for 652 family–request pairs and lost it for 68 others. I wanted to know how much the particular request mattered. A different request could also bring back different reviews. For each need I compared its own query with the average of the other nine, looking for the same attribute throughout.
+
+| Hybrid coverage | Matching request | Other nine requests | Difference in percentage points (95% interval) |
+| --- | ---: | ---: | ---: |
+| Subscription Boxes | 59.18% | 44.61% | +14.57 [11.53, 17.72] |
+| Gift Cards | 42.61% | 23.35% | +19.25 [17.04, 21.50] |
+
+The matching query still had an advantage with the second wording. Some rewrites changed the decision, though. A birthday deadline became delivery by tomorrow. I also tried changing which words counted toward a match while leaving the retrieved reviews untouched.
+
+Excluding clauses that shared words with the original request erased the original query's advantage. Excluding clauses that shared words with the rewrite did the same for the rewritten query. With both sets excluded, neither wording retained a positive average advantage, even on the same pairs. Useful descriptions can disappear under these exclusions.
+
+![Matched coverage differences under four definitions, first on each eligible sample and then on the same pairs](figures/evidence_recovery/wording_exclusion.svg)
+
+I reused the earlier evaluation families and stopped at retrieval. I made no new model calls and cannot tell whether a recovered passage answered the shopper's question.
+
+[Evidence recovery results](results/evidence_recovery_note.md) · [Request pairs](results/evidence_recovery/request_pairs.csv) · [Paired comparisons](results/evidence_recovery/measurement_changes.csv)
 
 ## Interpretation and limitations
 
@@ -163,6 +203,18 @@ python analysis/run_evidence_retention.py --stage all
 ```
 
 If the original private packets are available, the replay also compares their contents and order. Otherwise it records the reconstruction without claiming a packet match. See the [data audit](docs/retention_data_audit.md), [design](docs/retention_design.md) and [stage-by-stage instructions](docs/retention_reproduction.md).
+
+### Evidence recovery
+
+Use a separate copy named `retention-inputs` alongside this repository to [reconstruct the four private inputs](docs/evidence_recovery_reproduction.md). From this repository, write each run to a new directory outside both copies.
+
+```bash
+python -B -m analysis.run_evidence_recovery --private-dir ../retention-inputs/data/retention/private --output-dir ../recovery-output
+python -B -m analysis.run_wording_checks --private-dir ../retention-inputs/data/retention/private --output-dir ../wording-output
+python -B -m analysis.evidence_recovery.verify ../recovery-output ../wording-output
+```
+
+The last command compares the aggregate tables and figures with the [reference hashes](results/evidence_recovery/manifest.json).
 
 ### Ranking, local models and retrieval
 

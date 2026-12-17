@@ -1,0 +1,5 @@
+status,families,pairs,distinct_original,distinct_kept,distinct_removed,distinct_restoring_reviews,families_restored,original_loss,recovered,final_loss,conditional_recovery,share_of_pairs_recovered
+all,34,54,39,39,0,0,0,0,0,0,,0
+some,20,60,45,25,20,0,0,28,0,28,0,0
+none,26,36,26,0,26,1,1,36,1,35,0.0277777777778,0.0277777777778
+total,80,150,110,64,46,1,1,64,1,63,0.015625,0.00666666666667

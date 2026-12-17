@@ -1,0 +1,41 @@
+category,requirement,original_terms,paraphrase_terms,original_count,paraphrase_count,common_count,joint_count,diagnostic
+gift_cards,online,can i need online use,can i redeem website,5,4,2,7,standard
+gift_cards,store,i need physical store use,accept cashier checkout will,5,4,0,9,standard
+gift_cards,electronic,by delivery electronic email i need,can code digital get immediately recipient,6,6,0,12,standard
+gift_cards,physical,by i mail need physical sent,does envelope ship,6,3,0,9,standard
+gift_cards,timing,arrive birthday i need time,delivery enough fast tomorrow will,5,5,0,10,standard
+gift_cards,activation,activation balance i need reliable usable,loaded ready spend will,6,4,0,10,standard
+gift_cards,restrictions,about i know need redemption restrictions,can how i limits spend there,6,6,1,11,standard
+gift_cards,location,accepted i local locations merchant need,another branch can country used,6,5,0,11,standard
+gift_cards,ease,easy i need use,complicated redemption simple,4,3,0,7,standard
+gift_cards,support,fails help i if need service,calls does offer refunds respond support,6,6,0,12,standard
+subscription_boxes,variety,different each i items month variety want,each give me new shipment something will,7,7,1,13,standard
+subscription_boxes,repeat,across avoid boxes i items repeated want,again do duplicates same send they thing,7,7,0,14,standard
+subscription_boxes,arrival,arrive i need time,how reliable schedule shipping,4,4,0,8,standard
+subscription_boxes,packaging,contents i need packaging protect sturdy,how packed products well,6,4,0,10,standard
+subscription_boxes,damage,avoid damaged i items missing want,come complete does everything intact,6,5,0,11,standard
+subscription_boxes,cancel,cancel easy i need,can i service stop trouble without,4,6,1,9,standard
+subscription_boxes,billing,billing charges clear i need no unexpected,charged i plan renews when will,7,6,1,12,standard
+subscription_boxes,value,good i price want,contents money worth,4,3,0,7,standard
+subscription_boxes,fit,fit i need recipient sizes,clothes do large run small,5,5,0,10,standard
+subscription_boxes,gift,gift give i want,did how like presents recipients their,4,6,0,10,standard
+gift_cards,online,can online use,can redeem website,3,3,1,5,except_stems
+gift_cards,store,physical store use,accept cashier checkout will,3,4,0,7,except_stems
+gift_cards,electronic,by delivery electronic email,can code digital get immediately recipient,4,6,0,10,except_stems
+gift_cards,physical,by mail physical sent,does envelope ship,4,3,0,7,except_stems
+gift_cards,timing,arrive birthday time,delivery enough fast tomorrow will,3,5,0,8,except_stems
+gift_cards,activation,activation balance reliable usable,loaded ready spend will,4,4,0,8,except_stems
+gift_cards,restrictions,about know redemption restrictions,can how limits spend there,4,5,0,9,except_stems
+gift_cards,location,accepted local locations merchant,another branch can country used,4,5,0,9,except_stems
+gift_cards,ease,easy use,complicated redemption simple,2,3,0,5,except_stems
+gift_cards,support,fails help if service,calls does offer refunds respond support,4,6,0,10,except_stems
+subscription_boxes,variety,different each items month variety,each give me new shipment something will,5,7,1,11,except_stems
+subscription_boxes,repeat,across avoid boxes items repeated,again do duplicates same send they thing,5,7,0,12,except_stems
+subscription_boxes,arrival,arrive time,how reliable schedule shipping,2,4,0,6,except_stems
+subscription_boxes,packaging,contents packaging protect sturdy,how packed products well,4,4,0,8,except_stems
+subscription_boxes,damage,avoid damaged items missing,come complete does everything intact,4,5,0,9,except_stems
+subscription_boxes,cancel,cancel easy,can service stop trouble without,2,5,0,7,except_stems
+subscription_boxes,billing,billing charges clear no unexpected,charged plan renews when will,5,5,0,10,except_stems
+subscription_boxes,value,good price,contents money worth,2,3,0,5,except_stems
+subscription_boxes,fit,fit recipient sizes,clothes do large run small,3,5,0,8,except_stems
+subscription_boxes,gift,gift give,did how like presents recipients their,2,6,0,8,except_stems

@@ -1,0 +1,317 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="864pt" height="475.2pt" viewBox="0 0 864 475.2" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.8.4, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 475.2 
+L 864 475.2 
+L 864 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="LineCollection_1">
+    <path d="M 22.464 144.288 
+L 841.536 144.288 
+" clip-path="url(#paef9d718bd)" style="fill: none; stroke: #d4dfe6"/>
+   </g>
+   <g id="LineCollection_2">
+    <path d="M 22.464 188.352 
+L 841.536 188.352 
+" clip-path="url(#paef9d718bd)" style="fill: none; stroke: #d4dfe6"/>
+   </g>
+   <g id="LineCollection_3">
+    <path d="M 22.464 272.16 
+L 841.536 272.16 
+" clip-path="url(#paef9d718bd)" style="fill: none; stroke: #d4dfe6"/>
+   </g>
+   <g id="LineCollection_4">
+    <path d="M 22.464 393.984 
+L 841.536 393.984 
+" clip-path="url(#paef9d718bd)" style="fill: none; stroke: #d4dfe6"/>
+   </g>
+   <g id="LineCollection_5">
+    <path d="M 609.12 165.888 
+L 762.912 165.888 
+" clip-path="url(#paef9d718bd)" style="fill: none; stroke: #d4dfe6"/>
+   </g>
+   <g id="LineCollection_6">
+    <path d="M 609.12 165.888 
+L 688.694569 165.888 
+" clip-path="url(#paef9d718bd)" style="fill: none; stroke: #617486; stroke-width: 2"/>
+   </g>
+   <g id="LineCollection_7">
+    <path d="M 609.12 211.68 
+L 762.912 211.68 
+" clip-path="url(#paef9d718bd)" style="fill: none; stroke: #d4dfe6"/>
+   </g>
+   <g id="LineCollection_8">
+    <path d="M 609.12 211.68 
+L 662.691382 211.68 
+" clip-path="url(#paef9d718bd)" style="fill: none; stroke: #617486; stroke-width: 2"/>
+   </g>
+   <g id="LineCollection_9">
+    <path d="M 609.12 249.696 
+L 762.912 249.696 
+" clip-path="url(#paef9d718bd)" style="fill: none; stroke: #d4dfe6"/>
+   </g>
+   <g id="LineCollection_10">
+    <path d="M 609.12 249.696 
+L 611.407317 249.696 
+" clip-path="url(#paef9d718bd)" style="fill: none; stroke: #006b5e; stroke-width: 2"/>
+   </g>
+   <g id="LineCollection_11">
+    <path d="M 609.12 294.624 
+L 762.912 294.624 
+" clip-path="url(#paef9d718bd)" style="fill: none; stroke: #d4dfe6"/>
+   </g>
+   <g id="LineCollection_12">
+    <path d="M 609.12 294.624 
+L 612.76165 294.624 
+" clip-path="url(#paef9d718bd)" style="fill: none; stroke: #a74918; stroke-width: 2"/>
+   </g>
+   <g id="LineCollection_13">
+    <path d="M 609.12 332.64 
+L 762.912 332.64 
+" clip-path="url(#paef9d718bd)" style="fill: none; stroke: #d4dfe6"/>
+   </g>
+   <g id="LineCollection_14">
+    <path d="M 609.12 332.64 
+L 623.596312 332.64 
+" clip-path="url(#paef9d718bd)" style="fill: none; stroke: #21659b; stroke-width: 2"/>
+   </g>
+   <g id="LineCollection_15">
+    <path d="M 609.12 370.656 
+L 762.912 370.656 
+" clip-path="url(#paef9d718bd)" style="fill: none; stroke: #d4dfe6"/>
+   </g>
+   <g id="LineCollection_16">
+    <path d="M 609.12 370.656 
+L 609.36077 370.656 
+" clip-path="url(#paef9d718bd)" style="fill: none; stroke: #006b5e; stroke-width: 2"/>
+   </g>
+   <g id="text_1">
+    <text style="fill: #142c42; font: 700 20px 'DejaVu Sans'; text-anchor: start" x="22.464" y="34.816625" transform="rotate(-0 22.464 34.816625)">Which visible mentions survived retrieval and filtering?</text>
+   </g>
+   <g id="text_2">
+    <text style="fill: #455f73; font: 12px 'DejaVu Sans'; text-anchor: start" x="22.464" y="64.65525" transform="rotate(-0 22.464 64.65525)">5,110 family–request pairs across 511 families in both categories   ·   3 reviews per packet   ·   First 420 characters</text>
+   </g>
+   <g id="text_3">
+    <text style="fill: #142c42; font: 13px 'DejaVu Sans'; text-anchor: start" x="22.464" y="90.851188" transform="rotate(-0 22.464 90.851188)">The source pool contained a visible match for 2,466 pairs. Lexical retrieval displayed 610 of them.</text>
+   </g>
+   <g id="text_4">
+    <text style="fill: #455f73; font: 700 12px 'DejaVu Sans'; text-anchor: start" x="22.464" y="132.000375" transform="rotate(-0 22.464 132.000375)">Starting group</text>
+   </g>
+   <g id="text_5">
+    <text style="fill: #455f73; font: 700 12px 'DejaVu Sans'; text-anchor: start" x="243.648" y="132.000375" transform="rotate(-0 243.648 132.000375)">After hybrid filtering</text>
+   </g>
+   <g id="text_6">
+    <text style="fill: #455f73; font: 700 12px 'DejaVu Sans'; text-anchor: end" x="561.6" y="132.04725" transform="rotate(-0 561.6 132.04725)">Pairs</text>
+   </g>
+   <g id="text_7">
+    <text style="fill: #455f73; font: 700 12px 'DejaVu Sans'; text-anchor: start" x="609.12" y="132.04725" transform="rotate(-0 609.12 132.04725)">Share of all pairs</text>
+   </g>
+   <g id="text_8">
+    <text style="fill: #142c42; font: 700 12px 'DejaVu Sans'; text-anchor: start" x="22.464" y="160.55925" transform="rotate(-0 22.464 160.55925)">No match in the pool</text>
+   </g>
+   <g id="text_9">
+    <text style="fill: #455f73; font: 11px 'DejaVu Sans'; text-anchor: start" x="22.464" y="178.427312" transform="rotate(-0 22.464 178.427312)">2,644 pairs</text>
+   </g>
+   <g id="text_10">
+    <text style="fill: #142c42; font: 700 12px 'DejaVu Sans'; text-anchor: start" x="22.464" y="225.35925" transform="rotate(-0 22.464 225.35925)">Lexical retrieval missed</text>
+   </g>
+   <g id="text_11">
+    <text style="fill: #455f73; font: 11px 'DejaVu Sans'; text-anchor: start" x="22.464" y="243.227313" transform="rotate(-0 22.464 243.227313)">1,856 pairs</text>
+   </g>
+   <g id="text_12">
+    <text style="fill: #142c42; font: 700 12px 'DejaVu Sans'; text-anchor: start" x="22.464" y="327.31125" transform="rotate(-0 22.464 327.31125)">Lexical retrieval found</text>
+   </g>
+   <g id="text_13">
+    <text style="fill: #455f73; font: 11px 'DejaVu Sans'; text-anchor: start" x="22.464" y="345.179313" transform="rotate(-0 22.464 345.179313)">610 pairs</text>
+   </g>
+   <g id="text_14">
+    <text style="fill: #617486; font: 700 12px 'DejaVu Sans'; text-anchor: start" x="243.648" y="169.19925" transform="rotate(-0 243.648 169.19925)">A</text>
+   </g>
+   <g id="text_15">
+    <text style="fill: #142c42; font: 12px 'DejaVu Sans'; text-anchor: start" x="269.568" y="169.19925" transform="rotate(-0 269.568 169.19925)">No visible match available</text>
+   </g>
+   <g id="text_16">
+    <text style="fill: #142c42; font: 12px 'DejaVu Sans'; text-anchor: end" x="561.6" y="169.19925" transform="rotate(-0 561.6 169.19925)">2,644</text>
+   </g>
+   <g id="PathCollection_1">
+    <defs>
+     <path id="m8b2c5dffe2" d="M 0 2.828427 
+C 0.750108 2.828427 1.469594 2.530406 2 2 
+C 2.530406 1.469594 2.828427 0.750108 2.828427 0 
+C 2.828427 -0.750108 2.530406 -1.469594 2 -2 
+C 1.469594 -2.530406 0.750108 -2.828427 0 -2.828427 
+C -0.750108 -2.828427 -1.469594 -2.530406 -2 -2 
+C -2.530406 -1.469594 -2.828427 -0.750108 -2.828427 0 
+C -2.828427 0.750108 -2.530406 1.469594 -2 2 
+C -1.469594 2.530406 -0.750108 2.828427 0 2.828427 
+z
+" style="stroke: #617486"/>
+    </defs>
+    <g clip-path="url(#paef9d718bd)">
+     <use xlink:href="#m8b2c5dffe2" x="688.694569" y="165.888" style="fill: #617486; stroke: #617486"/>
+    </g>
+   </g>
+   <g id="text_17">
+    <text style="fill: #142c42; font: 12px 'DejaVu Sans'; text-anchor: end" x="841.536" y="169.19925" transform="rotate(-0 841.536 169.19925)">51.74%</text>
+   </g>
+   <g id="text_18">
+    <text style="fill: #617486; font: 700 12px 'DejaVu Sans'; text-anchor: start" x="243.648" y="214.99125" transform="rotate(-0 243.648 214.99125)">B</text>
+   </g>
+   <g id="text_19">
+    <text style="fill: #142c42; font: 12px 'DejaVu Sans'; text-anchor: start" x="269.568" y="214.99125" transform="rotate(-0 269.568 214.99125)">Both methods missed the evidence</text>
+   </g>
+   <g id="text_20">
+    <text style="fill: #142c42; font: 12px 'DejaVu Sans'; text-anchor: end" x="561.6" y="214.99125" transform="rotate(-0 561.6 214.99125)">1,780</text>
+   </g>
+   <g id="PathCollection_2">
+    <g clip-path="url(#paef9d718bd)">
+     <use xlink:href="#m8b2c5dffe2" x="662.691382" y="211.68" style="fill: #617486; stroke: #617486"/>
+    </g>
+   </g>
+   <g id="text_21">
+    <text style="fill: #142c42; font: 12px 'DejaVu Sans'; text-anchor: end" x="841.536" y="214.99125" transform="rotate(-0 841.536 214.99125)">34.83%</text>
+   </g>
+   <g id="text_22">
+    <text style="fill: #006b5e; font: 700 12px 'DejaVu Sans'; text-anchor: start" x="243.648" y="253.00725" transform="rotate(-0 243.648 253.00725)">D</text>
+   </g>
+   <g id="text_23">
+    <text style="fill: #142c42; font: 12px 'DejaVu Sans'; text-anchor: start" x="269.568" y="253.00725" transform="rotate(-0 269.568 253.00725)">An incoming review gave the first match</text>
+   </g>
+   <g id="text_24">
+    <text style="fill: #142c42; font: 12px 'DejaVu Sans'; text-anchor: end" x="561.6" y="253.00725" transform="rotate(-0 561.6 253.00725)">76</text>
+   </g>
+   <g id="PathCollection_3">
+    <defs>
+     <path id="m1df837a850" d="M 0 2.828427 
+C 0.750108 2.828427 1.469594 2.530406 2 2 
+C 2.530406 1.469594 2.828427 0.750108 2.828427 0 
+C 2.828427 -0.750108 2.530406 -1.469594 2 -2 
+C 1.469594 -2.530406 0.750108 -2.828427 0 -2.828427 
+C -0.750108 -2.828427 -1.469594 -2.530406 -2 -2 
+C -2.530406 -1.469594 -2.828427 -0.750108 -2.828427 0 
+C -2.828427 0.750108 -2.530406 1.469594 -2 2 
+C -1.469594 2.530406 -0.750108 2.828427 0 2.828427 
+z
+" style="stroke: #006b5e"/>
+    </defs>
+    <g clip-path="url(#paef9d718bd)">
+     <use xlink:href="#m1df837a850" x="611.407317" y="249.696" style="fill: #006b5e; stroke: #006b5e"/>
+    </g>
+   </g>
+   <g id="text_25">
+    <text style="fill: #142c42; font: 12px 'DejaVu Sans'; text-anchor: end" x="841.536" y="253.00725" transform="rotate(-0 841.536 253.00725)">1.49%</text>
+   </g>
+   <g id="text_26">
+    <text style="fill: #a74918; font: 700 12px 'DejaVu Sans'; text-anchor: start" x="243.648" y="297.93525" transform="rotate(-0 243.648 297.93525)">C</text>
+   </g>
+   <g id="text_27">
+    <text style="fill: #142c42; font: 12px 'DejaVu Sans'; text-anchor: start" x="269.568" y="297.93525" transform="rotate(-0 269.568 297.93525)">The last visible match disappeared</text>
+   </g>
+   <g id="text_28">
+    <text style="fill: #142c42; font: 12px 'DejaVu Sans'; text-anchor: end" x="561.6" y="297.93525" transform="rotate(-0 561.6 297.93525)">121</text>
+   </g>
+   <g id="PathCollection_4">
+    <defs>
+     <path id="mc418524923" d="M 0 2.828427 
+C 0.750108 2.828427 1.469594 2.530406 2 2 
+C 2.530406 1.469594 2.828427 0.750108 2.828427 0 
+C 2.828427 -0.750108 2.530406 -1.469594 2 -2 
+C 1.469594 -2.530406 0.750108 -2.828427 0 -2.828427 
+C -0.750108 -2.828427 -1.469594 -2.530406 -2 -2 
+C -2.530406 -1.469594 -2.828427 -0.750108 -2.828427 0 
+C -2.828427 0.750108 -2.530406 1.469594 -2 2 
+C -1.469594 2.530406 -0.750108 2.828427 0 2.828427 
+z
+" style="stroke: #a74918"/>
+    </defs>
+    <g clip-path="url(#paef9d718bd)">
+     <use xlink:href="#mc418524923" x="612.76165" y="294.624" style="fill: #a74918; stroke: #a74918"/>
+    </g>
+   </g>
+   <g id="text_29">
+    <text style="fill: #142c42; font: 12px 'DejaVu Sans'; text-anchor: end" x="841.536" y="297.93525" transform="rotate(-0 841.536 297.93525)">2.37%</text>
+   </g>
+   <g id="text_30">
+    <text style="fill: #21659b; font: 700 12px 'DejaVu Sans'; text-anchor: start" x="243.648" y="335.95125" transform="rotate(-0 243.648 335.95125)">E</text>
+   </g>
+   <g id="text_31">
+    <text style="fill: #142c42; font: 12px 'DejaVu Sans'; text-anchor: start" x="269.568" y="335.95125" transform="rotate(-0 269.568 335.95125)">An original matching review remained</text>
+   </g>
+   <g id="text_32">
+    <text style="fill: #142c42; font: 12px 'DejaVu Sans'; text-anchor: end" x="561.6" y="335.95125" transform="rotate(-0 561.6 335.95125)">481</text>
+   </g>
+   <g id="PathCollection_5">
+    <defs>
+     <path id="m9e7f36b25f" d="M 0 2.828427 
+C 0.750108 2.828427 1.469594 2.530406 2 2 
+C 2.530406 1.469594 2.828427 0.750108 2.828427 0 
+C 2.828427 -0.750108 2.530406 -1.469594 2 -2 
+C 1.469594 -2.530406 0.750108 -2.828427 0 -2.828427 
+C -0.750108 -2.828427 -1.469594 -2.530406 -2 -2 
+C -2.530406 -1.469594 -2.828427 -0.750108 -2.828427 0 
+C -2.828427 0.750108 -2.530406 1.469594 -2 2 
+C -1.469594 2.530406 -0.750108 2.828427 0 2.828427 
+z
+" style="stroke: #21659b"/>
+    </defs>
+    <g clip-path="url(#paef9d718bd)">
+     <use xlink:href="#m9e7f36b25f" x="623.596312" y="332.64" style="fill: #21659b; stroke: #21659b"/>
+    </g>
+   </g>
+   <g id="text_33">
+    <text style="fill: #142c42; font: 12px 'DejaVu Sans'; text-anchor: end" x="841.536" y="335.95125" transform="rotate(-0 841.536 335.95125)">9.41%</text>
+   </g>
+   <g id="text_34">
+    <text style="fill: #006b5e; font: 700 12px 'DejaVu Sans'; text-anchor: start" x="243.648" y="373.96725" transform="rotate(-0 243.648 373.96725)">F</text>
+   </g>
+   <g id="text_35">
+    <text style="fill: #142c42; font: 12px 'DejaVu Sans'; text-anchor: start" x="269.568" y="373.96725" transform="rotate(-0 269.568 373.96725)">A replacement restored the match</text>
+   </g>
+   <g id="text_36">
+    <text style="fill: #142c42; font: 12px 'DejaVu Sans'; text-anchor: end" x="561.6" y="373.96725" transform="rotate(-0 561.6 373.96725)">8</text>
+   </g>
+   <g id="PathCollection_6">
+    <g clip-path="url(#paef9d718bd)">
+     <use xlink:href="#m1df837a850" x="609.36077" y="370.656" style="fill: #006b5e; stroke: #006b5e"/>
+    </g>
+   </g>
+   <g id="text_37">
+    <text style="fill: #142c42; font: 12px 'DejaVu Sans'; text-anchor: end" x="841.536" y="373.96725" transform="rotate(-0 841.536 373.96725)">0.16%</text>
+   </g>
+   <g id="text_38">
+    <text style="fill: #142c42; font: 12px 'DejaVu Sans'; text-anchor: start" x="22.464" y="425.80725" transform="rotate(-0 22.464 425.80725)">Among 1,901 omissions despite available evidence, 1,780 were missed by both methods and 121 followed a lexical match.</text>
+   </g>
+   <g id="text_39">
+    <text style="fill: #455f73; font: 11px 'DejaVu Sans'; text-anchor: start" x="22.464" y="453.179312" transform="rotate(-0 22.464 453.179312)">A replacement counts when it mentions the same need. It may describe a different experience.</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="paef9d718bd">
+   <rect x="0" y="0" width="864" height="475.2"/>
+  </clipPath>
+ </defs>
+</svg>
