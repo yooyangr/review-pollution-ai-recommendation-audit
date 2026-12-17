@@ -1,0 +1,7 @@
+sample,category,families,reviews,requests,tasks
+original,gift_cards,60,1166,10,600
+original,subscription_boxes,60,1154,10,600
+dev,gift_cards,188,91943,10,1880
+dev,subscription_boxes,101,11689,10,1010
+test,gift_cards,382,22343,10,3820
+test,subscription_boxes,129,2657,10,1290

@@ -1,0 +1,9 @@
+family,role,panels,slots,retained,retention
+C01,competitor,8,24,15,0.625
+C02,competitor,8,24,19,0.7916666667
+C03,target,2,6,6,1
+C04,competitor,8,24,17,0.7083333333
+C05,competitor,8,24,24,1
+C06,target,2,6,4,0.6666666667
+C07,target,2,6,5,0.8333333333
+C08,target,2,6,5,0.8333333333

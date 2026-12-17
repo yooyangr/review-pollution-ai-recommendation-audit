@@ -1,0 +1,27 @@
+{
+  "version": "1.0",
+  "draws": 4000,
+  "min_clusters": 20,
+  "thresholds": [
+    0.95,
+    0.8
+  ],
+  "warning_target": 0.8,
+  "depths": [
+    1,
+    3,
+    5,
+    10
+  ],
+  "minima": [
+    5,
+    8,
+    15,
+    25
+  ],
+  "budgets": [
+    200,
+    420,
+    2000
+  ]
+}

@@ -1,0 +1,17 @@
+category,population,variable,n,mean,p0,p10,p25,p50,p75,p90,p95,p99,p100
+subscription_boxes,raw,characters,16216,254.1459669,0,33,73,162,317,566,776,1499.7,11127
+subscription_boxes,raw,rating,16216,3.770103601,1,1,2,5,5,5,5,5,5
+subscription_boxes,raw,helpful_vote,16216,5.791933892,0,0,0,2,6,13,20,55,985
+subscription_boxes,raw,rows_per_family,641,25.29797192,1,1,1,4,13,46,95,453.2,1772
+subscription_boxes,usable,characters,15630,251.6373001,15,41,79,168,322.75,566,765,1335.42,1993
+subscription_boxes,usable,rating,15630,3.751759437,1,1,2,5,5,5,5,5,5
+subscription_boxes,usable,helpful_vote,15630,5.811388356,0,0,0,2,6,13,20,53.71,985
+subscription_boxes,usable,rows_per_family,638,24.4984326,1,1,1,4,13,44.3,93.3,441.28,1695
+gift_cards,raw,characters,152410,83.23035234,0,9,18,44,99,192,285,584.91,5834
+gift_cards,raw,rating,152410,4.552804934,1,3,5,5,5,5,5,5,5
+gift_cards,raw,helpful_vote,152410,0.7681057673,0,0,0,0,0,1,2,8,4536
+gift_cards,raw,rows_per_family,1137,134.0457344,1,1,2,8,37,125.4,293.8,1525.72,36863
+gift_cards,usable,characters,122124,100.7003046,15,21,32,59,119,220,318,629.77,1983
+gift_cards,usable,rating,122124,4.478890308,1,2,5,5,5,5,5,5,5
+gift_cards,usable,helpful_vote,122124,0.8819969867,0,0,0,0,0,1,2,10,2364
+gift_cards,usable,rows_per_family,1116,109.4301075,1,1,2,8,33,104.5,239,1406.65,25756

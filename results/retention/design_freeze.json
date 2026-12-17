@@ -1,0 +1,68 @@
+{
+  "analysis/retention/audit_data.py": {
+    "current_lf_sha256": "9524273972513fdde1fbc42814e8ca9a44694b4a01f3a2b9a470abf2f0d208d5",
+    "lf_sha256": "0dac350105639bc4cd859f953106e1b296a946520006798e8b436997905f3144",
+    "original_sha256": "bdc2845930bb5c3320a5711ed3084dd79a4473d058bc8ce6298539d505c91b31"
+  },
+  "analysis/retention/common.py": {
+    "current_lf_sha256": "c4d460878b51077ea14a30f1ea30849b8b2ccbaaf1fe494d069877509c51871a",
+    "lf_sha256": "4762e520957df2d9f6e30a25335e94d76b12639ba0ab2126e85b7be48416a502",
+    "original_sha256": "9e8d3e0ab7159da2d1291f9065a739d012e6cf81440b7d6dfd73c48004d4ac07"
+  },
+  "analysis/retention/evaluate_retention.py": {
+    "lf_sha256": "9811f26c9fb3ee085c73e650551153c51b004005da8487f248fbb65ee06948b0",
+    "original_sha256": "c2261ec935903c8e1ec4ccaea3f8ffeb3c39810410b94a42e7046cc731b43b65"
+  },
+  "analysis/retention/label_evidence.py": {
+    "lf_sha256": "12dea4099d82a1d49f33b557c6fe69ba5ffbdd89a94874acae2019c36f55f884",
+    "original_sha256": "fc540136d51cfc692a81815546620c8511f91704e3c8cb9a7f80bf9ed79717dc"
+  },
+  "analysis/retention/prepare_data.py": {
+    "lf_sha256": "a45b3f6019d32ceecf32356dcfa7e014e6ea6ef91a6845e39ecb5342256f2c53",
+    "original_sha256": "3f89629bd8d9ca013ba0f1959cc7c4d4cc294247b8a85d53369777a9435ce924"
+  },
+  "analysis/retention/reconstruct_sample.py": {
+    "lf_sha256": "c8fbd41028b3aba96aa98838969306436ab3647aafeea6ae4e4618befb5f1e93",
+    "original_sha256": "ea1298332eab0a6045e3e6425a9cfef2488824f0d8c25dc5c4ff9c1367af0267"
+  },
+  "analysis/retention/reproduce_original_results.py": {
+    "before_eof_cleanup": "5fed10b47947cf82535324eeac7df5dcd2e16146e6a771fe9ddf22982fdbd70c",
+    "current_lf_sha256": "dce31841ad9631bcf3b4da95ac081f7538746811af1d818e65c142c330600807",
+    "lf_sha256": "ba0fc0b2c72a07a6f1117a0fb483dad21d5832cafcb2c1a34b7e1b8c214b214c",
+    "original_sha256": "1d981df5d267e330f5296bcbc0fe51cf143958a1f2048f50698b0fe07341b0d0"
+  },
+  "analysis/retention/retrieval_methods.py": {
+    "lf_sha256": "ad5c150209000bb7622178a8b9bba4b8bf008c5a43fbad8026208102b4f73a8c",
+    "original_sha256": "5e7b2808245fcaddfb6fb8274d497642f2687a5e54c24993d699e62fee7b1ee6"
+  },
+  "analysis/retention/run_experiment.py": {
+    "lf_sha256": "c9446fcc2415f2e28d14c12a0d38bb8b58b9e9341686e4e00c75a8fc1e22145d",
+    "original_sha256": "8e7b6e9f5ff9f64c00010178f746e23930652973f5fed073d8dbdd669f049f4c"
+  },
+  "configs/retention/analysis.json": {
+    "lf_sha256": "bc8cfae560b77bb83c1d2491c8a121d3b9e8b410ad08e3ed0a6fe4e18ffcb36d",
+    "original_sha256": "98387cc766a45fc481404e83cf453b0ad2d1bfbb320aa72fc4600f0f0498f232"
+  },
+  "configs/retention/experiment.json": {
+    "lf_sha256": "4e10469e3853bfda48fade226474e085f9c642ab8fde245e2c975e53c354fc5e",
+    "original_sha256": "84ba008f8ddb0122169b4c0c398bd0f530afe7ba155cbc360348324caf6e6d81"
+  },
+  "configs/retention/relevance_rules.json": {
+    "lf_sha256": "e5e38f19f4905fcf70f66a009a97e21e2e9018ea297e236f2c58ff7a35b32617",
+    "original_sha256": "bf5fd9a12c2a22ec17f9c5794dd670a6dc34b6e6c6087a1cc9c5804325ed74ed"
+  },
+  "configs/retention/shopping_requirements.json": {
+    "lf_sha256": "724cfc97afa4c532d8c897cdc9189982ee65efabe678f8b6fa4084955fafed4b",
+    "original_sha256": "a68c23b3208170c12976a5acbfcc4d5f164b54173d715ed176057e9621662fa8"
+  },
+  "docs/retention_analysis_plan.md": {
+    "current_lf_sha256": "f798a29cdce57f099552347a11644f7c81539a1251fe6726719bcd2f44fdf905",
+    "lf_sha256": "64f1acd9e75a7e3dbaec13ccb51215dfd2268eaa4d193a3355bb53fdec1665ff",
+    "original_sha256": "38980357f1656c0d300e7c4fac2005fdaecadcb12bd248e62a533ae6f86fdec0"
+  },
+  "docs/retention_measures.md": {
+    "current_lf_sha256": "94df1421e2c132273234d6a4c3c894e4b6d4cf949f28c8620202799b2070bd86",
+    "lf_sha256": "f86dea41ca4fc305b0f4fab6c082ad39f8786cc306ed9571923e6454cae28eb4",
+    "original_sha256": "47db2ecba0c5332eaf7781ee440851ef039eb7757af862524d3b790f7ee91f5c"
+  }
+}

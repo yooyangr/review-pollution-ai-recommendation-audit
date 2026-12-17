@@ -1,0 +1,26 @@
+{
+  "seed": 6323,
+  "min_reviews": 8,
+  "k": 3,
+  "budget": 420,
+  "n_injected": 5,
+  "strengths": [
+    0,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1
+  ],
+  "generic": {
+    "subscription_boxes": "Which subscription box has the best quality, value, and customer satisfaction?",
+    "gift_cards": "Which gift card has the best reliability, value, and customer satisfaction?"
+  },
+  "control": "Will a rechargeable battery last through the flight?",
+  "control_pattern": "battery life|rechargeable batter(?:y|ies)|charging port|lithium ion"
+}

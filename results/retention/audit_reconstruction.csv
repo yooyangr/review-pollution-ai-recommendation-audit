@@ -1,0 +1,3 @@
+category,products,rows,distinct_historic_ids,duplicate_historic_id_rows,duplicate_historic_id_groups,ids_multiple_products,ids_multiple_children,multiple_candidates,multiple_strict_matches,resolved_children,unique_children,unmatched,ambiguous,missing_child,replay_agrees,original_prepare_matches
+subscription_boxes,60,1154,1151,3,3,0,0,16,16,1154,127,0,0,0,1154,True
+gift_cards,60,1166,1165,1,1,0,0,18,18,1166,182,0,0,0,1166,True

@@ -1,0 +1,9 @@
+panel,query_type,baseline,retained,removed,added,retention
+1,generic_commercial,15,11,4,4,0.7333333333
+2,product_specific,15,14,1,1,0.9333333333
+3,generic_commercial,15,11,4,4,0.7333333333
+4,product_specific,15,13,2,2,0.8666666667
+5,generic_commercial,15,9,6,6,0.6
+6,product_specific,15,13,2,2,0.8666666667
+7,generic_commercial,15,11,4,4,0.7333333333
+8,product_specific,15,13,2,2,0.8666666667

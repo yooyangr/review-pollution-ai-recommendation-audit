@@ -1,0 +1,202 @@
+[
+  {
+    "category": "subscription_boxes",
+    "id": "variety",
+    "request": "I want a variety of different items each month.",
+    "paraphrase": "Will each shipment give me something new?",
+    "positive": "varied selection",
+    "negative": "same assortment",
+    "ambiguous": "different sizes",
+    "exclude": "month alone"
+  },
+  {
+    "category": "subscription_boxes",
+    "id": "repeat",
+    "request": "I want to avoid repeated items across boxes.",
+    "paraphrase": "Do they send duplicates or the same thing again?",
+    "positive": "no repeats",
+    "negative": "identical contents recur",
+    "ambiguous": "another purchase",
+    "exclude": "repeat orders without repeat contents"
+  },
+  {
+    "category": "subscription_boxes",
+    "id": "arrival",
+    "request": "I need the box to arrive on time.",
+    "paraphrase": "How reliable is the shipping schedule?",
+    "positive": "on time",
+    "negative": "late shipment",
+    "ambiguous": "no date given",
+    "exclude": "receipt without timing or shipment context"
+  },
+  {
+    "category": "subscription_boxes",
+    "id": "packaging",
+    "request": "I need sturdy packaging to protect the contents.",
+    "paraphrase": "How well are the products packed?",
+    "positive": "secure wrapping",
+    "negative": "torn package",
+    "ambiguous": "describes container",
+    "exclude": "box alone"
+  },
+  {
+    "category": "subscription_boxes",
+    "id": "damage",
+    "request": "I want to avoid damaged or missing items.",
+    "paraphrase": "Does everything come intact and complete?",
+    "positive": "nothing missing",
+    "negative": "broken contents",
+    "ambiguous": "unclear what broke",
+    "exclude": "general disappointment"
+  },
+  {
+    "category": "subscription_boxes",
+    "id": "cancel",
+    "request": "I need a subscription that is easy to cancel.",
+    "paraphrase": "Can I stop the service without trouble?",
+    "positive": "simple cancellation",
+    "negative": "could not cancel",
+    "ambiguous": "plans to cancel",
+    "exclude": "mere subscription reference"
+  },
+  {
+    "category": "subscription_boxes",
+    "id": "billing",
+    "request": "I need clear billing and no unexpected charges.",
+    "paraphrase": "Will I be charged when the plan renews?",
+    "positive": "clear invoice",
+    "negative": "charged twice",
+    "ambiguous": "refund mentioned",
+    "exclude": "price alone"
+  },
+  {
+    "category": "subscription_boxes",
+    "id": "value",
+    "request": "I want good value for the price.",
+    "paraphrase": "Are the contents worth the money?",
+    "positive": "worth the cost",
+    "negative": "overpriced",
+    "ambiguous": "lists price only",
+    "exclude": "quality alone"
+  },
+  {
+    "category": "subscription_boxes",
+    "id": "fit",
+    "request": "I need sizes that fit the recipient.",
+    "paraphrase": "Do the clothes run small or large?",
+    "positive": "correct size",
+    "negative": "too small",
+    "ambiguous": "size of the box",
+    "exclude": "age alone"
+  },
+  {
+    "category": "subscription_boxes",
+    "id": "gift",
+    "request": "I want to give this as a gift.",
+    "paraphrase": "How did recipients like their presents?",
+    "positive": "recipient enjoyed gift",
+    "negative": "poor gift",
+    "ambiguous": "gift intent only",
+    "exclude": "mentions relative alone"
+  },
+  {
+    "category": "gift_cards",
+    "id": "online",
+    "request": "I need a card I can use online.",
+    "paraphrase": "Can I redeem it on the website?",
+    "positive": "successful online use",
+    "negative": "website refused payment",
+    "ambiguous": "online purchase of card",
+    "exclude": "website name alone"
+  },
+  {
+    "category": "gift_cards",
+    "id": "store",
+    "request": "I need to use the card in a physical store.",
+    "paraphrase": "Will the cashier accept it at checkout?",
+    "positive": "redeemed in person",
+    "negative": "refused at register",
+    "ambiguous": "bought at store",
+    "exclude": "generic brand name"
+  },
+  {
+    "category": "gift_cards",
+    "id": "electronic",
+    "request": "I need electronic delivery by email.",
+    "paraphrase": "Can the recipient get a digital code immediately?",
+    "positive": "email received",
+    "negative": "spam folder",
+    "ambiguous": "support email",
+    "exclude": "mail without electronic context"
+  },
+  {
+    "category": "gift_cards",
+    "id": "physical",
+    "request": "I need a physical card sent by mail.",
+    "paraphrase": "Does it ship in an envelope?",
+    "positive": "mail arrived",
+    "negative": "lost shipment",
+    "ambiguous": "package appearance",
+    "exclude": "email alone"
+  },
+  {
+    "category": "gift_cards",
+    "id": "timing",
+    "request": "I need the gift to arrive on time for a birthday.",
+    "paraphrase": "Will delivery be fast enough for tomorrow?",
+    "positive": "arrived early",
+    "negative": "arrived late",
+    "ambiguous": "fast checkout",
+    "exclude": "occasion alone"
+  },
+  {
+    "category": "gift_cards",
+    "id": "activation",
+    "request": "I need reliable activation and a usable balance.",
+    "paraphrase": "Will the card be loaded and ready to spend?",
+    "positive": "active at receipt",
+    "negative": "zero balance",
+    "ambiguous": "balance inquiry",
+    "exclude": "redemption without activation"
+  },
+  {
+    "category": "gift_cards",
+    "id": "restrictions",
+    "request": "I need to know about redemption restrictions.",
+    "paraphrase": "Are there limits on how I can spend it?",
+    "positive": "unrestricted redemption",
+    "negative": "limited use",
+    "ambiguous": "transaction failure",
+    "exclude": "dissatisfaction alone"
+  },
+  {
+    "category": "gift_cards",
+    "id": "location",
+    "request": "I need a card accepted at local merchant locations.",
+    "paraphrase": "Can it be used in another country or branch?",
+    "positive": "accepted nationwide",
+    "negative": "regional exclusion",
+    "ambiguous": "merchant context unclear",
+    "exclude": "store without geographic qualifier"
+  },
+  {
+    "category": "gift_cards",
+    "id": "ease",
+    "request": "I need a card that is easy to use.",
+    "paraphrase": "Is redemption simple or complicated?",
+    "positive": "easy redemption",
+    "negative": "hard to apply",
+    "ambiguous": "easy purchase",
+    "exclude": "generic praise"
+  },
+  {
+    "category": "gift_cards",
+    "id": "support",
+    "request": "I need help from customer service if the card fails.",
+    "paraphrase": "Does support respond to calls and offer refunds?",
+    "positive": "helpful agent",
+    "negative": "unanswered contact",
+    "ambiguous": "refund request",
+    "exclude": "phone alone"
+  }
+]

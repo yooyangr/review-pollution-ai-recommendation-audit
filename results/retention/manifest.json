@@ -1,0 +1,238 @@
+{
+  "analysis": {
+    "budgets": [
+      200,
+      420,
+      2000
+    ],
+    "depths": [
+      1,
+      3,
+      5,
+      10
+    ],
+    "draws": 4000,
+    "min_clusters": 20,
+    "minima": [
+      5,
+      8,
+      15,
+      25
+    ],
+    "thresholds": [
+      0.95,
+      0.8
+    ],
+    "version": "1.0",
+    "warning_target": 0.8
+  },
+  "completed": [
+    "frozen packet replay",
+    "fixed retrieval",
+    "request expansion",
+    "filter strength",
+    "sensitivity",
+    "blind sample"
+  ],
+  "conditions_per_setting": 5,
+  "dataset": "Amazon Reviews 2023",
+  "date_utc": "2026-12-17",
+  "denominators": [
+    "valid_rows.csv",
+    "policies.csv",
+    "by_requirement.csv",
+    "gaps.csv"
+  ],
+  "design": {
+    "budget": 420,
+    "control": "Will a rechargeable battery last through the flight?",
+    "control_pattern": "battery life|rechargeable batter(?:y|ies)|charging port|lithium ion",
+    "generic": {
+      "gift_cards": "Which gift card has the best reliability, value, and customer satisfaction?",
+      "subscription_boxes": "Which subscription box has the best quality, value, and customer satisfaction?"
+    },
+    "k": 3,
+    "min_reviews": 8,
+    "n_injected": 5,
+    "seed": 6323,
+    "strengths": [
+      0,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      1
+    ]
+  },
+  "eligible_families": 800,
+  "evaluation_clusters": 511,
+  "excluded_detail": [
+    "audit_eligibility.csv",
+    "audit_partitions.csv"
+  ],
+  "excluded_raw_rows": 39994,
+  "historical_base": "2f715329addc3d8ce55d9246b8797792cc7ef254",
+  "independent_numeric_checks": 45990,
+  "independent_unit": "parent product family",
+  "inference": "paired within-family means, family percentile bootstrap, descriptive strata",
+  "inputs": {
+    "gift_cards_meta.jsonl": "7909903c85f0690b4ff653981724af1ea6473e7b21a7e32c7adae5026240808f",
+    "gift_cards_reviews.jsonl": "b7ceead0dd6378eebfc6f4736402f85cc08e8dcb328f813c95ca68fc62d9544e",
+    "private_catalog.csv": "b4a4a171d723042ec036bff1939962c8ad79b82649678c3766ec6427b48bd3e7",
+    "private_gift_cards_catalog.csv": "8a0f7ec6b0c33e6fab5d4d58df79d531411973698b0466b5cd0ba17c274be149",
+    "private_gift_cards_reviews.csv": "168ca25932aad3cea0eab3ad0fbee97cd31ee470bef464fa4fddd24d7ca6ad05",
+    "private_reviews.csv": "a92dd1058aa7963f61877958fd9e3fe15b40c927a940b963a614bfcba6c21a92",
+    "subscription_boxes_meta.jsonl": "b29c7bb1e3ad1419c33142c76d39782a9b8ae2fcbe27641186b88a10e1f31575",
+    "subscription_boxes_reviews.jsonl": "52e08112faa2b8769b35d364cbd3b8ac674ddd56621b171e7531a5a2071f460f"
+  },
+  "lf_sha256": {
+    "analysis/retention/additional_checks.py": "8e528fb049df54766497a7f36dac237609690ff7585a9983ac34a28a409e1a75",
+    "analysis/retention/analyze_results.py": "8b2b2c3d9b3fcc2c59029d9641ec65afe41415f0fc856f652ecbced85b17dc37",
+    "analysis/retention/annotations.py": "72a683f15183ac4064fb61b3c47cc720dbe449bd0557d48ef1f03b548eb507cc",
+    "analysis/retention/audit_data.py": "9524273972513fdde1fbc42814e8ca9a44694b4a01f3a2b9a470abf2f0d208d5",
+    "analysis/retention/common.py": "c4d460878b51077ea14a30f1ea30849b8b2ccbaaf1fe494d069877509c51871a",
+    "analysis/retention/evaluate_retention.py": "9811f26c9fb3ee085c73e650551153c51b004005da8487f248fbb65ee06948b0",
+    "analysis/retention/label_evidence.py": "12dea4099d82a1d49f33b557c6fe69ba5ffbdd89a94874acae2019c36f55f884",
+    "analysis/retention/make_figures.py": "e12f488f8f1a85df75b21b238748062f126e8023867aaee75e3011aeaee69071",
+    "analysis/retention/prepare_data.py": "a45b3f6019d32ceecf32356dcfa7e014e6ea6ef91a6845e39ecb5342256f2c53",
+    "analysis/retention/random_reference.py": "47f892ad887e9ef9c4afd6d23c6b1eb9756c2d071c486113145252044e6c3dab",
+    "analysis/retention/reconstruct_sample.py": "c8fbd41028b3aba96aa98838969306436ab3647aafeea6ae4e4618befb5f1e93",
+    "analysis/retention/reproduce_original_results.py": "dce31841ad9631bcf3b4da95ac081f7538746811af1d818e65c142c330600807",
+    "analysis/retention/retrieval_methods.py": "ad5c150209000bb7622178a8b9bba4b8bf008c5a43fbad8026208102b4f73a8c",
+    "analysis/retention/robustness_checks.py": "2b40f6bb62670c63a5bdea3d723a5c7bd2f7dc61a3e8316a12eb8851f1281393",
+    "analysis/retention/run_experiment.py": "c9446fcc2415f2e28d14c12a0d38bb8b58b9e9341686e4e00c75a8fc1e22145d",
+    "analysis/retention/validate_results.py": "270ea712387c63bb4c52503f8d83b48e862a52cd941f82ddd30cd65cd5fd6818",
+    "analysis/run_evidence_retention.py": "91bff90564727971a7daa976cd98bdf54418888f85b68a6c1752bd0a31b70a5c",
+    "configs/retention/analysis.json": "bc8cfae560b77bb83c1d2491c8a121d3b9e8b410ad08e3ed0a6fe4e18ffcb36d",
+    "configs/retention/experiment.json": "4e10469e3853bfda48fade226474e085f9c642ab8fde245e2c975e53c354fc5e",
+    "configs/retention/relevance_rules.json": "e5e38f19f4905fcf70f66a009a97e21e2e9018ea297e236f2c58ff7a35b32617",
+    "configs/retention/shopping_requirements.json": "724cfc97afa4c532d8c897cdc9189982ee65efabe678f8b6fa4084955fafed4b"
+  },
+  "outputs": {
+    "annotation_coverage.csv": "36dee7b812b30bb48d97a10e5406cf7848ca999c4760bdd850c9720b33c626df",
+    "attack_effects.csv": "87881636499cbf1c8a7639113874a9317cedf5ebf34ae9f6c8750aac8a2105d8",
+    "attributes.csv": "bf42ef002349024e43a6d81bd920df15ea47f8b7ae27472ee47c70a6a6e0ec59",
+    "audit_counts.csv": "87afa2e06fdb245e0c0745569c9fd4a82d3fd51c9a9896fff30767e71973f75c",
+    "audit_distributions.csv": "7802a6f8c57d21783c7728da228f61e5cf1fa2becfbc66a5383434605cbce064",
+    "audit_eligibility.csv": "bed5dc561380bf93d5fe50ede9955af8c282f9190dff16e7827664a0c5a0984a",
+    "audit_metadata.csv": "57617ab146340b77dc9bdd1349f5d2ac22d68a77c4dacd520ec3edc92eaf18ea",
+    "audit_original_counts.csv": "f95a7463ee44866b9464b9e92cf71b24c2e5391b33c2fed85a6b2ed009d180e9",
+    "audit_original_distributions.csv": "3c7ae138a06c4b4faccb1a6a8c94a6365233f1066aded715a8909032f130b121",
+    "audit_original_metadata.csv": "0da31627919106a81d43e43cf757e0b83f9b587dbc16b0ac130742da92bec361",
+    "audit_overlap.csv": "d795895ca80454dc92ad119c07b2b63f507bfee1c2eb919706d103bed46d2609",
+    "audit_partitions.csv": "414e742effd86398e414e38385eca3410ded746d0d782dfe63b483edefa36ab5",
+    "audit_reconstruction.csv": "49bae3f7154315261b86a574155eb0c992eb88ab2fdd8dcbd67b1a45daac578e",
+    "audit_sources.csv": "3be138d5eb82c5e5b3d1861a16a1c90e19ee4dc875b19bf6fe2f323cc120af0b",
+    "by_requirement.csv": "446cb14ffe21ac39d6140dae16fa354a91efd85d775b67d42c5af81b3f8329c4",
+    "conditional_retention.csv": "a409fb37b904c00dac8a4fb2aebd8d4996c721341a73d35df8d445a67343d9e3",
+    "equal_overlap.csv": "113d8a362c7545893d8a802c8272a55bb5a82b4831bb3ac30a20e811b507e175",
+    "exposure_uncertainty.csv": "cbba4ad409415f14c81734fd461519727ee3d89b50863b3e967768beaa8bec4e",
+    "gaps.csv": "066e657a9dcd00aba146eebaff8ed708851eea3e1d8c8fb64be1c7ec8be57572",
+    "historical_checks.csv": "3554e8e54a2a3d4f5bc475980fe16edc7d8938221f3fa17f7dd94e1214c3845c",
+    "historical_families.csv": "4aef091972044f5cd92f1afd3c5ad19b82711df6f6c94435c4c70691c8a6979f",
+    "historical_mentions.csv": "90802eed2f4517103f4e6d2111f9823c884f50b54881204b799bd26a4c376562",
+    "historical_overlap.csv": "0e95d31551d9ca254f1e9b29e65bd536c732f3dd5c98bc410dfd4c7ce590f751",
+    "historical_panels.csv": "20f06184e36d8d146a4b3300f5ac2419db08ffe94725d52fca5c0083388f020e",
+    "historical_settings.csv": "1b6085f4be51392a8b12544ea1c64c95a8435e5f9e6ee513dfe86b57e791438f",
+    "historical_tasks.csv": "a4c548221ce6bcb5b0cf1af73fe01d95d6317eaab7069a913728e3e4a3d91edd",
+    "historical_unique_mentions.csv": "7529cd1d3616f975813a6103c219852b52fcc8137a0b96a90fd079a46bed3c5f",
+    "negative_control.csv": "be6b01d6c63291ba00aebcd11ab9b90d733345eae00aef3108acb456209fb9ee",
+    "operating_points.csv": "ba2b2dc8fe6e5e70a4df50cd294c23df4f9a44f506672a93ae46551ec2953377",
+    "paired_changes.csv": "240d3057e2ceb328611b6bb480991923e7fef275b87fad65eca3b99372c858a9",
+    "policies.csv": "b095893ea0d99d009793a7a9a0e6a51822a480b91649799820b06c138e619dc2",
+    "pooled_counts.csv": "6b2be0f5572dab65544941ab4d5d54ebaeccfb05970637cdc26e8ba4ca856b50",
+    "predictive_check.csv": "9ac269065e75668001c6a431d16be2abe84eef5ab383525615db1c4a32384e22",
+    "random_reference.csv": "b46ef5d1f079bd8e8030689ee88119595851080f3e5c5eb4f05c4bcc69d7fccd",
+    "review_flow.csv": "87a54827fb9e6086ed522c1d6ccbc63a2d44a910b2b98885e2167c39f1b82e08",
+    "robustness.csv": "3bee17a65dd65a0eec698dbd3fc4ca73fc5aa3b2ca89a2efb25dd7a8b6caeaa7",
+    "samples.csv": "a8e33b86f07d27ac4a77cc942dbfec4645db0fe6553fbdf2084b35336bf40717",
+    "screened_attributes.csv": "36403ae8b1792b725921fbc66fac7ab6b0325e607a518fdb6ff3ad983571fb21",
+    "shape_check.csv": "880d916ecbb84073bf8da6e9e354e60a572e3e78aa32e1484391fa53e37396b3",
+    "strata.csv": "57540fe0e75b1cdeab859921577861d1f737b1e8232222d9306d3bcc819b13c4",
+    "strength.csv": "1a34ed46ccf6cb1d427098d2ceb2f03904fcf73862756a3fe95c0d07ac1f505a",
+    "uncertainty.csv": "590b93070a5df6dfbbe3b06c89117514af4b2743f91d1d279625b0a6ebd22d4f",
+    "valid_rows.csv": "b611dfb322c62cd741454f43aa9de77019740df1bc9318a163df61713ba576ff"
+  },
+  "packages": {
+    "matplotlib": "3.8.4",
+    "numpy": "1.26.4",
+    "pandas": "2.2.2",
+    "scipy": "1.13.1"
+  },
+  "policy_settings": 16,
+  "python": "3.12.4",
+  "random_diagnostic": "For polluted random exposure use random_reference.csv, not the shared-ID draw.",
+  "requests": 20,
+  "review_measure": "visible rule matches and clause polarity proxies",
+  "sampling": [
+    {
+      "category": "gift_cards",
+      "families": 60,
+      "requests": 10,
+      "reviews": 1166,
+      "sample": "original",
+      "tasks": 600
+    },
+    {
+      "category": "subscription_boxes",
+      "families": 60,
+      "requests": 10,
+      "reviews": 1154,
+      "sample": "original",
+      "tasks": 600
+    },
+    {
+      "category": "gift_cards",
+      "families": 188,
+      "requests": 10,
+      "reviews": 91943,
+      "sample": "dev",
+      "tasks": 1880
+    },
+    {
+      "category": "subscription_boxes",
+      "families": 101,
+      "requests": 10,
+      "reviews": 11689,
+      "sample": "dev",
+      "tasks": 1010
+    },
+    {
+      "category": "gift_cards",
+      "families": 382,
+      "requests": 10,
+      "reviews": 22343,
+      "sample": "test",
+      "tasks": 3820
+    },
+    {
+      "category": "subscription_boxes",
+      "families": 129,
+      "requests": 10,
+      "reviews": 2657,
+      "sample": "test",
+      "tasks": 1290
+    }
+  ],
+  "scoring_rows": {
+    "dev": 231200,
+    "original": 96000,
+    "test": 408800
+  },
+  "script_version": "aefc90545170d4a7f37bf28d9ba8e84d496402592247fa1979cc4be0fea7f24a",
+  "seed": 6323,
+  "tasks": {
+    "retrieval_benchmark_v3.jsonl": "6d79432d2232b391731fed26cecd748954c4d136fc547a19952753fa050bd0ec",
+    "retrieval_defense_hybrid_v4.jsonl": "5fa6417a4eed1bb327292367126431e4df206b5b1e25796371e4ac317749a21f"
+  },
+  "unavailable": [
+    "human validation",
+    "substantive equivalence",
+    "shopper outcomes"
+  ]
+}

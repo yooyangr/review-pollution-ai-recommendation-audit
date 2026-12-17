@@ -1,0 +1,9 @@
+category,metric,families,paths,rising_only,falling_only,unchanged,both
+gift_cards,rer,185,309,0,90,219,0
+gift_cards,warning,50,74,0,23,51,0
+gift_cards,coverage,375,1768,46,79,1643,0
+gift_cards,oer,382,3820,0,2010,1810,0
+subscription_boxes,rer,123,301,0,62,234,5
+subscription_boxes,warning,52,66,0,10,55,1
+subscription_boxes,coverage,128,698,30,41,622,5
+subscription_boxes,oer,129,1290,0,720,570,0

@@ -1,0 +1,8 @@
+category,oer,families,mean_rer,min_rer,max_rer,sd,dev_prediction
+gift_cards,0.3333333333,19,0.3245614035,0,1,0.4284399068,0.3269230769
+gift_cards,0.6666666667,80,0.5494791667,0,1,0.4395655855,0.6607142857
+gift_cards,1,86,1,1,1,0,1
+subscription_boxes,0,1,0,0,0,,0
+subscription_boxes,0.3333333333,6,0.25,0,0.5,0.2041241452,0.2803921569
+subscription_boxes,0.6666666667,62,0.7157706093,0,1,0.3354580033,0.7714092141
+subscription_boxes,1,54,1,1,1,0,1

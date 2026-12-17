@@ -1,0 +1,13 @@
+category,role,budget,families,reviews,verified,truncated,mentions,warnings,clauses,matches
+gift_cards,added,420,201,235,230,4,44,8,63,56
+gift_cards,added,2000,201,235,230,4,44,8,64,56
+gift_cards,removed,420,201,235,157,13,62,15,102,90
+gift_cards,removed,2000,201,235,157,13,66,15,112,96
+gift_cards,retained,420,381,911,871,23,175,36,255,237
+gift_cards,retained,2000,381,911,871,23,177,38,287,250
+subscription_boxes,added,420,72,81,81,16,44,19,73,61
+subscription_boxes,added,2000,72,81,81,16,45,19,79,65
+subscription_boxes,removed,420,72,81,39,23,48,9,75,66
+subscription_boxes,removed,2000,72,81,39,23,50,11,89,74
+subscription_boxes,retained,420,128,306,277,55,193,53,335,290
+subscription_boxes,retained,2000,128,306,277,55,200,61,406,330

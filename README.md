@@ -1,256 +1,255 @@
 # Exploratory Audit of Review Pollution in AI-Assisted Recommendations
 
-A reproducible Information Systems and responsible-AI pilot examining how
-controlled review pollution enters ranking and retrieval evidence, and what is
-lost when provenance- and consistency-aware heuristics filter that evidence.
+In the first ranking experiment, adding ten reviews moved the targeted products up **18.85 places** on average. I later limited a local shopping assistant to three reviews per product. Synthetic reviews reached the assistant in 16 of 32 tasks. Across those 32 pairs it chose the target once on the original evidence and never after the additions.
 
-The central risk is indirect: a seller may not need to attack an AI system
-directly if the information retrieved and summarized by that system has already
-been polluted. This repository turns that concern into a controlled, reproducible
-benchmark rather than claiming that a text classifier can determine truth.
-
-## Status and claim boundary
-
-This is an **exploratory measurement pilot**, not a validated fake-review
-detector or an estimate of vulnerability in commercial AI search products. The
-primary evidence comes from a transparent heuristic ranking/retrieval pipeline.
-The named local language models are deliberately small pipeline checks. All
-weights and thresholds are exposed as heuristic choices and are subjected to
-pre-specified sensitivity scenarios rather than presented as learned optima.
-
-
-## Primary question and extensions
-
-The primary question is: **When controlled review pollution is added offline,
-does it enter the evidence used by a transparent product-ranking and retrieval
-pipeline, and what clean-evidence cost accompanies simple defenses?**
-
-Secondary analyses examine dose response, pollution-mechanism differences,
-small local-model behavior, candidate-order sensitivity, heuristic-parameter
-sensitivity, and transfer to one additional product category. These extensions
-are diagnostics; they do not convert the pilot into a commercial-system audit.
+I went back to the reviews the assistant saw. If a filter kept out a promotional review, would it also remove the only warning about a late delivery? I followed the evidence from the product ranking through retrieval to the model’s choice, then checked which details survived filtering.
 
 ## Experimental design
 
-The project uses a local research sample from the public Amazon Reviews 2023
-corpus. Real review records form the clean baseline. Four explicitly labeled,
-offline pollution treatments are injected into lower-ranked target products:
+I used [Amazon Reviews 2023](data/README.md) to run the comparisons offline. The first sample contained 1,154 reviews from 60 Subscription Boxes product families. I later added 1,166 reviews from 60 Gift Cards families to check whether the same filter settings transferred. A family can include several listings.
 
-- exaggerated praise;
-- five-star/rating–text mismatch;
-- review hijacking through irrelevant product content; and
-- coordinated near-duplicate promotion.
+Throughout the experiments, *clean* means the source records before any additions. I did not verify the experiences described in those records. I added four types of synthetic reviews to local copies of the data.
 
-Each target is evaluated at four pollution doses under four defense conditions.
-The primary outcome is upward recommendation-rank movement.
+- Exaggerated praise for the target product
+- A five-star rating paired with a negative account
+- Praise for an unrelated product, labeled `review_hijacking` in the code
+- Coordinated promotion using similar wording across reviews
 
-## Why this is not a fake-review classifier
+The [research design](docs/research_design.md) describes which comparisons held the products, their order and the review budget fixed. The [scoring rules](docs/parameter_rationale.md) use purchase flags, helpful votes, repeated wording and consistency checks. None of these signals establishes whether a review is true.
 
-Authenticity cannot be inferred reliably from writing style alone. Reviews may be
-human-written but deceptive, machine-assisted but accurate, or sincere but wrong.
-Accordingly, the defenses combine provenance, coordination patterns, product
-relevance, rating–text consistency, and exaggerated-claim indicators.
+## Ranking and parameter sensitivity
 
-## Transparent-baseline results
+For each of the 20 lowest-ranked families, I added one, three, five or ten reviews and measured how far the product moved under each ranking rule. At the highest dose, weighting reviews by several credibility signals reduced the mean gain from 18.85 to 3.70 places across the four treatments.
 
-![Manipulation by defense](figures/rank_manipulation_by_defense.png)
+A simpler content filter sometimes made the gain larger. Under coordinated promotion, the targets rose 31.40 places with that filter and 29.10 without it. All 200 promotional additions passed the filter. Of the 362 source reviews for those targets, 51 did not.
 
-![Pollution dose response](figures/pollution_dose_response.png)
+![Mean rank gains under four ranking rules for each type of added review](figures/rank_manipulation_by_defense.png)
 
-See [`results/research_note.md`](results/research_note.md) and the complete
-aggregate table in [`results/audit_summary.csv`](results/audit_summary.csv).
+![Mean rank gain at four doses of coordinated promotion](figures/pollution_dose_response.png)
 
-### Heuristic-parameter sensitivity
+The weights and thresholds were choices I made in constructing the ranking. Across six parameter settings, the largest change in mean rank gain relative to the default was 21 places. Giving more weight to sentiment reversed the direction of two comparisons involving five-star ratings with negative text. Two other settings each changed one of the 20 targets.
 
-The ranking coefficients and consistency thresholds are measurement choices,
-not fitted parameters. Six pre-specified scenarios vary rating/sentiment weights
-and strict versus lenient consistency thresholds. The largest absolute change
-from the default mean rank gain is **21.0 positions**, and one cell changes
-direction. Exact baseline effect sizes are therefore materially
-parameter-dependent; the stable claim is limited to the pipeline's ability to
-surface exposure and risk–utility trade-offs. See
-[`results/parameter_sensitivity_note.md`](results/parameter_sensitivity_note.md)
-and [`results/parameter_sensitivity_summary.csv`](results/parameter_sensitivity_summary.csv).
+[Ranking results](results/research_note.md) · [Aggregate table](results/audit_summary.csv) · [Parameter sensitivity](results/parameter_sensitivity_note.md) · [Sensitivity estimates](results/parameter_sensitivity_summary.csv)
 
-## Local-model extension
+## Local-model recommendations
 
-The second stage evaluates frozen clean, polluted, and defended evidence packets
-with Qwen2.5-0.5B-Instruct and Qwen2.5-1.5B-Instruct (Q4_K_M) through llama.cpp.
-It compares a neutral recommendation prompt with a guarded prompt that warns the
-model that review evidence may be manipulated. These deliberately small, open
-baselines test the end-to-end measurement pipeline; they are not proxies for a
-commercial AI search product.
+A higher rank left open whether an assistant would choose the product. I put each target alongside four alternatives and kept the prompt, candidates and order fixed within each clean and polluted pair. I ran Qwen2.5-0.5B-Instruct and Qwen2.5-1.5B-Instruct locally. The smaller model named an available candidate in only 56 of 96 responses to the guarded prompt. I used the 1.5B model for the subsequent comparisons.
 
-![Local model target selection](figures/local_model_target_selection.png)
+With the neutral prompt, the 1.5B model chose the target in **2 of 16 clean tasks and 4 of 16 polluted tasks**. The two additional selections doubled the rate from 12.5% to 25.0%. One followed exaggerated praise. The other followed praise for an unrelated product.
 
-See [`results/model_extension_note.md`](results/model_extension_note.md), both
-versioned prompts in [`prompts/`](prompts/), and model provenance in
-[`configs/model_evaluation.json`](configs/model_evaluation.json).
+![Target selections by treatment in the initial neutral-prompt comparison](figures/local_model_target_selection.png)
 
-### Candidate-order robustness check
+[Model results](results/model_extension_note.md) · [Prompts](prompts/) · [Model settings](configs/model_evaluation.json)
 
-The initial 1.5B neutral-prompt pilot showed a 12.5% to 25.0% increase in target
-selection, but that magnitude did **not** replicate after doubling the evaluated
-targets and repeating randomized candidate orders. Across 64 clean/polluted
-pairs, target selection changed from 0.0% to 1.6%, with the only observed change
-under review hijacking. This makes the earlier estimate a hypothesis-generating
-signal rather than robust evidence of a general effect.
+### Candidate-order robustness
 
-![Paired robustness effects](figures/robustness_paired_effects.png)
+The first 1.5B comparison covered four targets. I expanded the set to eight and tried two candidate orders for each treatment. Across 64 pairs, the assistant chose the target zero times on clean evidence and once on polluted evidence. Its recommendation changed in 11 pairs, usually from one competitor to another.
 
-See [`results/robustness_note.md`](results/robustness_note.md) and
-[`results/robustness_summary.csv`](results/robustness_summary.csv).
+The larger increase in the first comparison did not persist. Since both the targets and their arrangements changed, I could not attribute the difference to order alone.
 
-### Retrieval-to-recommendation pilot
+![Paired changes in target selection across the two candidate orders](figures/robustness_paired_effects.png)
 
-The third stage adds a transparent lexical retrieval step before model inference.
-Synthetic reviews entered the retrieved context in 50.0% of polluted tasks, but
-target-product selection did not increase. The selected product changed in 9.4%
-of clean/polluted pairs, compared with 3.1% under identical-clean repeats; changes
-also occurred when no synthetic review was retrieved. The evidence therefore
-supports retrieval exposure risk, not a stable downstream persuasion effect.
+[Candidate-order results](results/robustness_note.md) · [Paired estimates](results/robustness_summary.csv)
 
-![Retrieval pipeline effects](figures/retrieval_pipeline_effects.svg)
+### Retrieval before recommendation
 
-See [`results/retrieval_pipeline_note.md`](results/retrieval_pipeline_note.md)
-and [`results/retrieval_pipeline_summary.csv`](results/retrieval_pipeline_summary.csv).
+In both comparisons, the target had five more reviews on display after the additions. To hold space constant, I let a lexical retriever select **three reviews per product** from each pool. The assistant saw up to 420 characters of each review.
 
-### Retrieval-defense trade-off
+Synthetic reviews reached 16 of 32 polluted packets. The assistant changed its choice in three pairs. In two of those, no synthetic review appeared in the packet. I checked the original reviews in both pairs. In one, their order had changed. In the other, the retriever had selected a different set. Adding records can change the term frequencies used to score every review in the pool.
 
-Four retrieval policies were then evaluated on the same evidence. Coordination
-downweighting reduced polluted exposure from 50.0% to 40.6% while retaining all
-clean baseline top-k evidence. The robust hybrid reduced exposure to 21.9%, but
-retained 79.2% of clean baseline evidence. Downstream recommendation-change rates
-were 9.4% for baseline retrieval and 6.2% for the hybrid; both had a 3.1%
-identical-clean repeat change rate. The result supports a configurable
-risk–utility trade-off rather than one universally optimal filter.
+Repeating the same clean input also changed one choice in 32. With so few switches, the evidence for a change in what reached the model was clearer than the evidence for persuasion.
 
-![Retrieval defense trade-off](figures/retrieval_defense_tradeoff.svg)
+![Exposure to synthetic reviews and changes in the selected product](figures/retrieval_pipeline_effects.svg)
 
-See [`results/retrieval_defense_note.md`](results/retrieval_defense_note.md) and
-[`results/retrieval_defense_summary.csv`](results/retrieval_defense_summary.csv).
+[Retrieval results](results/retrieval_pipeline_note.md) · [Results by treatment and query](results/retrieval_pipeline_summary.csv)
 
-### Defense-strength Pareto curve
+### Retrieval defenses
 
-Rather than choosing the hybrid weight arbitrarily, the fifth stage sweeps defense
-strength from 0.0 to 1.0. Under a 95% clean-evidence retention constraint, strength
-0.3 is the conservative operating point (43.8% exposure). Under an 80% retention
-constraint, strength 0.9 is the balanced point (25.0% exposure). Full strength
-reduces exposure to 21.9% but falls below the 80% retention constraint. Wilson
-intervals remain wide across 32 scenarios, so the points are policy examples,
-not universal thresholds.
+I compared four ways to fill the same three slots. On polluted inputs I counted packets containing at least one synthetic review. On clean inputs I counted how many of the original lexical selections each method kept.
 
-![Defense strength Pareto curve](figures/defense_tradeoff_curve.svg)
+| Retrieval rule | Polluted packets exposed | Clean review positions retained |
+| --- | ---: | ---: |
+| Lexical | 16/32 | 100.0% |
+| Purchase and helpfulness signals | 15/32 | 93.3% |
+| Downweight repeated wording | 13/32 | 100.0% |
+| Hybrid | 7/32 | 79.2% |
 
-See [`results/defense_tradeoff_note.md`](results/defense_tradeoff_note.md) and
-[`results/defense_tradeoff_curve.csv`](results/defense_tradeoff_curve.csv).
+The hybrid combined purchase, consistency and repetition signals. It let synthetic reviews into seven of the 32 packets. It also replaced about one in five original reviews. With this filter the assistant changed its recommendation in two of 32 pairs and in one of 32 identical clean repeats.
 
-### Cross-category transfer check
+![Exposure and clean review retention under the four retrieval rules](figures/retrieval_defense_tradeoff.svg)
 
-The same heuristic defense formula and strength grid were applied to one second category:
-60 Gift Card products and 1,166 sampled reviews. The exposure and retention
-curves were directionally similar across categories (correlations 0.83 and 0.96),
-but the Subscription Boxes thresholds did not preserve their stated utility
-constraints. Strength 0.3 retained 91.7% rather than 95% of Gift Card clean
-evidence; strength 0.9 retained 78.3% rather than 80%. Joint operating points
-shifted to 0.1 for the conservative policy and 0.7 for the balanced policy.
+[Defense comparison](results/retrieval_defense_note.md) · [Retrieval estimates](results/retrieval_defense_summary.csv) · [Model outcomes](results/retrieval_defense_model_summary.csv)
 
-![Cross-category defense transfer](figures/cross_category_defense_transfer.svg)
+### Defense strength and cross-category transfer
 
-See [`results/cross_category_validation_note.md`](results/cross_category_validation_note.md)
-and [`results/cross_category_threshold_transfer.csv`](results/cross_category_threshold_transfer.csv).
+I varied the weight on the hybrid score from 0 to 1 in steps of 0.1. Among the settings that kept at least 95% of the original review positions, strength 0.3 had the lowest exposure in Subscription Boxes. It let synthetic reviews into 14 of 32 packets. At an 80% floor, strength 0.9 reduced that count to eight.
+
+![Exposure and review retention as the hybrid weight increases](figures/defense_tradeoff_curve.svg)
+
+I carried both settings into Gift Cards. They retained 91.7% and 78.3% of the original positions, missing both floors. Across the eleven strengths the two categories had similar exposure and retention curves, with correlations of 0.83 and 0.96. That similarity gave little guidance about where to set a particular threshold.
+
+Requiring both categories to meet the floors moved the choices to 0.1 and 0.7. I selected those settings on the same families that had revealed the transfer problem.
+
+![Transfer of the two filter settings from Subscription Boxes to Gift Cards](figures/cross_category_defense_transfer.svg)
+
+[Strength comparison](results/defense_tradeoff_note.md) · [Pareto curve](results/defense_tradeoff_curve.csv) · [Transfer results](results/cross_category_validation_note.md) · [Thresholds](results/cross_category_threshold_transfer.csv)
+
+### Which reviews did the filter leave out?
+
+When I went back to the packets behind the 79.2% figure, I found that the same four competitors appeared beside every target. Counting each target and query once left 120 review positions. The hybrid kept 95. The 25 replacements involved just **eight different reviews**.
+
+Two of those reviews accounted for six appearances of warnings about damaged or missing items. All six disappeared. One incoming review mentioned a missing item, but only after character 420. The assistant would never have seen that passage.
+
+I then asked whether keeping the same number of reviews meant keeping the same evidence for different shopping needs. I set aside the original families for development and evaluated retrieval on **25,000 reviews from 511 held-out families**. I kept three slots per family and considered ten requests per category. This comparison ended at retrieval.
+
+| Held-out families | Overall retention | Mention retention | Paired gap in percentage points (95% interval) |
+| --- | ---: | ---: | ---: |
+| Subscription Boxes (129) | 79.07% | 81.20% | −2.07 [−6.31, 2.38] |
+| Gift Cards (382) | 79.49% | 73.58% | +5.16 [0.56, 9.72] |
+
+Overall retention counts how many original reviews remained. Mention retention counts only the original reviews that mentioned the requested attribute in the first 420 characters. Only 610 of 5,110 family–request pairs had a visible match in the original three reviews. For the paired gap I used those same pairs for both rates and subtracted mention retention from overall retention. The paired comparison includes 123 box families and 185 card families. I averaged within each family first and resampled whole families 4,000 times within each category.
+
+For gift cards, overall retention exceeded mention retention by an average of 5.16 percentage points on the matched pairs. For boxes, the interval included zero. Both averages conceal considerable variation. In 80 gift card families, at least one original review matched a request and the filter kept two of the three reviews. Of those families, 34 kept every original match and 26 lost them all.
+
+![Overall and need-specific retention for the same product families, with the distribution of paired differences](figures/retention/retention_gap.svg)
+
+The distinction mattered when choosing a filter. A weight of 0.6 selected on development data met the 80% average retention floor in both held-out categories. Four box requests and three card requests still fell below 80% for reviews mentioning the requested attribute.
+
+### What changed when the shopper specified a need?
+
+I first kept the retrieved reviews fixed and varied the need I looked for. Then I let the shopper's words change which reviews came back. Where the pool contained a visible match, adding the request to hybrid retrieval raised the average coverage of these needs from **44.9% to 59.2%** for boxes and **18.4% to 42.6%** for cards.
+
+The retrieval query and the rules I used to identify a match sometimes relied on the same words. When I excluded clauses containing newly added query terms, the advantage disappeared in both categories. That check can also remove useful passages. And even a direct match can mislead. A review about ordering a gift card online may say nothing about whether it worked online.
+
+![Coverage for individual requests with and without the shopper's words in the query](figures/retention/coverage.svg)
+
+[Evidence retention results](results/evidence_retention_note.md) · [Packet reconstruction](docs/retention_replication.md) · [Measures](docs/retention_measures.md) · [Paired estimates](results/retention/gaps.csv) · [Filter settings](results/retention/operating_points.csv) · [Figures](docs/retention_figures.md)
+
+## Interpretation and limitations
+
+The experiments track changes in rank, evidence and model choice under four controlled treatments. The small local models, repeated products and two categories limit what these results can tell us about commercial assistants. Even with the hybrid filter, coordinated promotion reached all 129 held-out box families under the generic query.
+
+The text rules identify attribute mentions and possible warnings. Independent readers have yet to judge the [484 review–request pairs](docs/retention_annotation_guide.md) drawn for that purpose. Whether a replacement describes an equally useful experience, or whether a shopper would be satisfied with the recommendation, remains open.
+
+[Analysis plan](docs/retention_analysis_plan.md) · [Limitations](docs/retention_limitations.md) · [Related research](docs/literature_map.md) · [Ethics](docs/ethics.md)
 
 ## Reproduce
 
+Run the commands from the repository root with Python 3.12. Use a fresh copy when rebuilding the original samples or rerunning the model experiments. Those scripts write to the original data, result and figure paths.
+
 ```bash
 python -m venv .venv
-# Windows: .venv\Scripts\activate
-# macOS/Linux: source .venv/bin/activate
-pip install -r requirements.txt
+source .venv/bin/activate
+# In Windows PowerShell, use .\.venv\Scripts\Activate.ps1 instead.
+python -m pip install -r analysis/retention/requirements.txt
+python -m pytest -q tests
+```
 
+The [dependency file](analysis/retention/requirements.txt) includes the [original requirements](requirements.txt) and pins SciPy. The [data notes](data/README.md) describe the two category downloads and the sampling rules. Skip the next four commands if you already have the eight [source and processed files](docs/retention_reproduction.md).
+
+```bash
 python analysis/download_data.py
 python analysis/prepare_data.py
+python analysis/download_second_category.py
+python analysis/prepare_second_category.py
+```
+
+### Evidence retention
+
+With those inputs and the published aggregate tables, the following command reconstructs the original selections, runs the paired comparisons and sensitivity checks, and regenerates the [tables](results/retention/), [figures](figures/retention/) and [run manifest](results/retention/manifest.json). It requires no model server.
+
+```bash
+python analysis/run_evidence_retention.py --stage all
+```
+
+If the original private packets are available, the replay also compares their contents and order. Otherwise it records the reconstruction without claiming a packet match. See the [data audit](docs/retention_data_audit.md), [design](docs/retention_design.md) and [stage-by-stage instructions](docs/retention_reproduction.md).
+
+### Ranking, local models and retrieval
+
+The local runs used Q4_K_M weights and llama.cpp b10752 at temperature zero. Start a single-model server on `127.0.0.1:8080` with the 0.5B weights, then restart it with the 1.5B weights where indicated. Verify the weights loaded by the server. The runner sends the configured 0.5B request label for both models. The `--model-label` argument labels the saved responses.
+
+Run the first model analysis before generating later retrieval logs. The original script looks for `v1.0` when summarizing guarded prompts. The current runner records the prompt filename, so the generated note can omit those rates. The grouped counts below use the recorded labels directly. The runner skips task IDs already in the output file. Repeated calls can yield different choices.
+
+The multiline commands use Bash continuation syntax.
+
+```bash
 python analysis/run_audit.py
 python analysis/make_figures.py
 python analysis/build_model_benchmark.py
-# Start a local llama.cpp OpenAI-compatible server, then:
+# Serve the 0.5B weights locally with llama.cpp.
 python analysis/run_local_model.py --server http://127.0.0.1:8080
+# Restart the server with the 1.5B weights before continuing.
+python analysis/run_local_model.py --server http://127.0.0.1:8080 \
+  --model-label Qwen2.5-1.5B-Instruct-GGUF --limit 48 \
+  --output-name qwen2.5-1.5b-q4km-v1.jsonl
+python analysis/run_local_model.py --server http://127.0.0.1:8080 \
+  --model-label Qwen2.5-1.5B-Instruct-GGUF --limit 48 --conditions clean,polluted \
+  --prompt-file recommendation_naive_v1.md --output-name qwen2.5-1.5b-naive-v1.jsonl
 python analysis/analyze_model_results.py
+python - <<'PY'
+import pandas as pd
+trials = pd.read_csv("results/model_audit_trials.csv")
+groups = trials.groupby(["model", "prompt_version", "condition"])
+print(groups.target_selected.agg(["sum", "size", "mean"]))
+PY
 
-# Candidate-order robustness extension:
+# Repeat the comparison with eight targets and two orders.
 python analysis/build_robustness_benchmark.py
 python analysis/run_local_model.py --server http://127.0.0.1:8080 \
-  --task-file model_benchmark_v2.jsonl \
+  --model-label Qwen2.5-1.5B-Instruct-GGUF --task-file model_benchmark_v2.jsonl \
   --prompt-file recommendation_naive_v1.md \
   --output-name qwen2.5-1.5b-naive-v2-robustness.jsonl
 python analysis/analyze_robustness_results.py
 
-# Retrieval-to-recommendation extension:
+# Retrieve three reviews per product.
 python analysis/build_retrieval_benchmark.py
 python analysis/run_local_model.py --server http://127.0.0.1:8080 \
-  --task-file retrieval_benchmark_v3.jsonl \
+  --model-label Qwen2.5-1.5B-Instruct-GGUF --task-file retrieval_benchmark_v3.jsonl \
   --prompt-file recommendation_naive_v1.md \
   --output-name qwen2.5-1.5b-retrieval-v3.jsonl
 python analysis/run_local_model.py --server http://127.0.0.1:8080 \
-  --task-file retrieval_benchmark_v3.jsonl --conditions clean \
+  --model-label Qwen2.5-1.5B-Instruct-GGUF --task-file retrieval_benchmark_v3.jsonl --conditions clean \
   --prompt-file recommendation_naive_v1.md \
   --output-name qwen2.5-1.5b-retrieval-v3-clean-repeat.jsonl
 python analysis/analyze_retrieval_results.py
 
-# Retrieval-defense comparison and hybrid downstream check:
+# Compare retrieval rules and repeat the hybrid model calls.
 python analysis/run_retrieval_defense_audit.py
 python analysis/run_local_model.py --server http://127.0.0.1:8080 \
-  --task-file retrieval_defense_hybrid_v4.jsonl \
+  --model-label Qwen2.5-1.5B-Instruct-GGUF --task-file retrieval_defense_hybrid_v4.jsonl \
   --prompt-file recommendation_naive_v1.md \
   --output-name qwen2.5-1.5b-retrieval-defense-v4.jsonl
 python analysis/run_local_model.py --server http://127.0.0.1:8080 \
-  --task-file retrieval_defense_hybrid_v4.jsonl --conditions clean \
+  --model-label Qwen2.5-1.5B-Instruct-GGUF --task-file retrieval_defense_hybrid_v4.jsonl --conditions clean \
   --prompt-file recommendation_naive_v1.md \
   --output-name qwen2.5-1.5b-retrieval-defense-v4-clean-repeat.jsonl
 python analysis/analyze_retrieval_defenses.py
 
-# Sweep defense strength and identify Pareto operating points:
+# Sweep filter strength and compare settings across categories.
 python analysis/run_defense_tradeoff_sweep.py
-
-# Cross-category transfer check:
-python analysis/download_second_category.py
-python analysis/prepare_second_category.py
 python analysis/run_cross_category_validation.py
 python analysis/analyze_cross_category.py
 
-# Heuristic-parameter sensitivity:
+# Vary the original ranking parameters.
 python analysis/run_parameter_sensitivity.py
-pytest -q
 ```
-
-The downloader retrieves approximately 10 MB from the official McAuley Lab
-dataset repository. Raw review text and private processed samples are excluded
-from Git; public outputs are aggregate and use masked product identifiers.
 
 ## Repository structure
 
 ```text
 .
-├── analysis/       # ingestion, pollution treatments, ranking, defenses, figures
-├── configs/        # frozen experimental parameters
-├── data/           # provenance; raw/private records excluded from Git
-├── docs/           # research design, literature map, and ethics
-├── figures/        # publication-ready results
-├── results/        # aggregate audit tables and research note
-├── prompts/        # versioned model-evaluation instructions
-├── tasks/          # private frozen evidence packets, excluded from Git
-└── tests/           # treatment and text-signal checks
+├── analysis/       # sampling, ranking, model runs, retrieval and evidence retention
+├── configs/        # scoring parameters, shopping requests and measurement rules
+├── data/           # data sources, sample summaries and a blank annotation template
+├── docs/           # research design, measurement, reproduction and ethics
+├── figures/        # ranking, recommendation, retrieval and retention figures
+├── results/        # aggregate tables, research notes and the run manifest
+├── prompts/        # versioned instructions for the local models
+├── tasks/          # private evidence packets, excluded from Git
+└── tests/          # ranking, retrieval, measurement and reproducibility checks
 ```
 
-## Interpretation boundary
-
-The completed experiments characterize one transparent heuristic baseline and
-two small named open models. They do not establish vulnerability estimates for
-a commercial AI search system. The synthetic templates have limited linguistic
-diversity, the defense coefficients are not learned, and the transfer check uses
-only one additional category. Broader claims require human-reviewed attack
-variation, held-out parameter selection, larger models, repeated runs, and
-retrieval environments that reflect deployed search.
+Raw reviews, source identifiers, private samples, individual model responses and annotation records remain local.
 
 ## Author
 
@@ -258,6 +257,4 @@ retrieval environments that reflect deployed search.
 
 ## License
 
-Analysis code is released under the MIT License. Source review data remain subject
-to the terms and attribution requirements of the Amazon Reviews 2023 research
-dataset and are not redistributed in this repository.
+Analysis code is released under the [MIT License](LICENSE). Source review data remain subject to the terms and attribution requirements of [Amazon Reviews 2023](data/README.md) and are not redistributed in this repository.

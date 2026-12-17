@@ -1,0 +1,11 @@
+source,rows,fields,matched
+retrieval_defense_trials,256,9,True
+retrieval_defense_summary,4,7,True
+retrieval_benchmark_v3.jsonl,64,11,True
+retrieval_defense_hybrid_v4.jsonl,64,11,True
+defense_tradeoff_trials,352,7,True
+defense_tradeoff_curve,11,8,True
+gift_cards_defense_tradeoff_trials,352,7,True
+gift_cards_defense_tradeoff_curve,11,7,True
+cross_category_defense_curves,22,9,True
+cross_category_threshold_transfer,4,7,True

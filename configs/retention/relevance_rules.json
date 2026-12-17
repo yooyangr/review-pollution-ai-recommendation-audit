@@ -1,0 +1,82 @@
+{
+  "variety": {
+    "strict": "variety|assortment|selection|different (?:items|products|things|snacks|toys|flavors|each|every)|mix of|varied",
+    "broad": "different|mix|assorted"
+  },
+  "repeat": {
+    "strict": "repeats?|repeated|duplicates?|same (?:items?|stuff|products?|things?|toys?|ones?|snacks?|box|shirt|books?)|identical (?:items|products)",
+    "broad": "again|same|twice"
+  },
+  "arrival": {
+    "strict": "ship(?:s|ped|ping|ment)?|deliver(?:y|ed|ies|s)?|arriv(?:e|es|ed|al|ing)|on time|delayed|never (?:got|received)|late",
+    "broad": "received|waiting|came"
+  },
+  "packaging": {
+    "strict": "pack(?:ag(?:e|es|ed|ing)|ed|ing)|wrapped|wrapping|sealed|crushed",
+    "broad": "container|seal|wrap"
+  },
+  "damage": {
+    "strict": "damag(?:ed?|ing)|broken|broke|crushed|missing|leak(?:ed|ing|s)?|shattered|spoiled|expired|torn|intact|fell apart",
+    "broad": "empty|open|ruined|lost"
+  },
+  "cancel": {
+    "strict": "cancel\\w*|unsubscribe\\w*|stop (?:the |my )?subscription|opt out",
+    "broad": "stop|renewal"
+  },
+  "billing": {
+    "strict": "bill(?:ing|ed|s)?|charg(?:e|ed|es|ing)|renew(?:al|ed|s)?|refund\\w*|payment\\w*",
+    "broad": "credit|paid|pay"
+  },
+  "value": {
+    "strict": "worth(?:less)?|value|overpriced|price[ds]?|costs?|money|expensive|affordable|bargain|rip off",
+    "broad": "pay|cheap|paid|dollars"
+  },
+  "fit": {
+    "strict": "siz(?:e|ing|es)|fits?|too (?:big|small|large|tight)|runs? (?:small|large)",
+    "broad": "small|large|big"
+  },
+  "gift": {
+    "strict": "gifts?|gifted|presents?|recipient|birthday|christmas",
+    "broad": "daughter|son|grandchild"
+  },
+  "online": {
+    "strict": "(?:us(?:e|ed|ing)|redeem\\w*|work\\w*|shop\\w*|pay\\w*|spend)\\b.{0,48}\\b(?:online|on (?:the |their )?website)|online\\b.{0,36}\\b(?:use|redeem\\w*|checkout|purchase\\w*|order\\w*|only)|online only",
+    "broad": "online|website|internet"
+  },
+  "store": {
+    "strict": "(?:in|at|to) (?:a |the |my |any |their |local |physical ){0,3}stores?|in person|cashier|register|brick and mortar|retail location",
+    "broad": "stores?|retail|checkout"
+  },
+  "electronic": {
+    "strict": "e ?mail\\w*|digital|electronic(?:ally)?|e ?gift\\w*|text message|inbox|spam folder",
+    "broad": "code|instant|sent"
+  },
+  "physical": {
+    "strict": "mail(?:ed|box|ing)?|physical (?:gift )?cards?|envelope|ship(?:ped|ping|ment)|postal|usps|package",
+    "broad": "delivered|delivery|arrived"
+  },
+  "timing": {
+    "strict": "on time|late|delay\\w*|instant(?:ly)?|(?:arriv\\w*|deliver\\w*|sent|came|received|ship\\w*|got)\\b.{0,40}\\b(?:fast|quick\\w*|early|time|days?|minutes?|hours?|immediately|prompt\\w*|before|after|when|weeks?)|(?:fast|quick\\w*|prompt|slow|speedy|same day|next day)\\s+(?:delivery|shipping|arrival|service)|never (?:got|received|arrived|came)",
+    "broad": "fast|quick\\w*|arriv\\w*|deliver\\w*|days?"
+  },
+  "activation": {
+    "strict": "activat\\w*|inactiv\\w*|balance\\w*|loaded|no funds|empty card|zero dollars",
+    "broad": "funds|valid|invalid|declined"
+  },
+  "restrictions": {
+    "strict": "restrict\\w*|expir\\w*|exclusions?|(?:only|cannot|can't|couldn't|could not|unable to|not able to)\\s+(?:be )?(?:use\\w*|redeem\\w*|spend)|not (?:accepted|valid)|fine print|limit(?:ed|ations?)?",
+    "broad": "redeem\\w*|redemption|terms|declined"
+  },
+  "location": {
+    "strict": "locations?|countr(?:y|ies)|international\\w*|united states|canada|overseas|abroad|participating|local (?:store|restaurant)|specific store|merchants?",
+    "broad": "area|state|city|retailer"
+  },
+  "ease": {
+    "strict": "(?:easy|simple|hard|difficult|tricky|easier|unable) to (?:use|redeem|apply|load|add|spend)|(?:using|redeeming|redemption|use)\\b.{0,24}\\b(?:easy|simple|hard|difficult)|user friendly|hassle free",
+    "broad": "easy|hard|simple|convenient|hassle|difficult"
+  },
+  "support": {
+    "strict": "customer (?:service|care|support)|support|representative|contact(?:ed|ing)?|refund\\w*|help desk|helpline|called",
+    "broad": "service|help|response"
+  }
+}

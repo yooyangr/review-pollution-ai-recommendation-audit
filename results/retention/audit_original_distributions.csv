@@ -1,0 +1,9 @@
+category,population,variable,n,mean,p0,p10,p25,p50,p75,p90,p95,p99,p100
+subscription_boxes,historical,characters,1154,247.9688042,15,37.3,72,170,338.75,542.7,726.7,1267.4,1993
+subscription_boxes,historical,rating,1154,3.70017331,1,1,2,5,5,5,5,5,5
+subscription_boxes,historical,helpful_vote,1154,5.618717504,0,0,1,2,6,13,19,52.7,159
+subscription_boxes,historical,rows_per_family,60,19.23333333,9,18.9,20,20,20,20,20,20,20
+gift_cards,historical,characters,1166,94.93396226,15,20,32,57.5,113,198,279.75,640.75,1725
+gift_cards,historical,rating,1166,4.417667238,1,1,5,5,5,5,5,5,5
+gift_cards,historical,helpful_vote,1166,0.7332761578,0,0,0,0,0,1,2,8.35,242
+gift_cards,historical,rows_per_family,60,19.43333333,8,20,20,20,20,20,20,20,20

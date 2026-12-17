@@ -1,41 +1,9 @@
 # Results brief
 
-## Scope
+In the original ranking experiment, coordinated promotion produced its largest mean gain with a content filter in place. After ten additions per target, the products moved up **31.40 positions** on average with content filtering and **29.10** without it. Each movement is measured from the clean ranking under the same rule.
 
-This controlled benchmark evaluates a transparent review-based recommendation
-baseline. It does not claim to measure every commercial AI search system. The
-pollution records are synthetic, labeled, and used only offline.
+To see what the filter admitted, I applied its checks to the reviews for those 20 targets. All 200 coordinated additions passed. Of 362 source rows, 311 passed. The filter could therefore increase the relative weight of the promotional text. The rankings of competing products also depend on the filter, so the difference between the two rank gains cannot be attributed to those exclusions alone.
 
-## Experiment
+The [trials](audit_trials.csv) cover the 20 lowest-ranked families in the unfiltered Subscription Boxes sample, four treatments, four doses and four ranking rules. The 1,280 rows reuse those same targets. Across treatments at the ten-review dose, the mean gain was **18.85 positions** without filtering and **3.70** with robust consensus. Verified-only filtering removed every addition by construction. It also excluded 61 of the 362 source rows for these targets.
 
-- 20 target products selected from the lower portion of the clean ranking
-- 4 pollution strategies
-- 4 pollution doses
-- 4 defense conditions
-- 1,280 total attack–defense trials
-
-## Main diagnostic
-
-At the largest pollution dose (10 injected reviews), the unprotected
-baseline moved targeted products upward by an average of
-**18.85 ranking positions** across attack types.
-Under the robust-consensus defense, the corresponding mean movement was
-**3.70 positions**.
-
-A useful failure case also emerged. For coordinated promotion, the binary
-content-consistency filter produced **31.40 positions** of mean
-movement versus **29.10** with no defense. The templated
-promotional reviews could satisfy simple consistency rules while some legitimate
-evidence was removed. This illustrates why a single text filter can create false
-confidence and why provenance plus coordination-aware weighting is preferable.
-
-These results establish that the pipeline can measure manipulation and defense
-trade-offs. They should not be generalized to a named LLM until the same frozen
-evidence packets are evaluated with documented model versions and prompts.
-
-## Interpretation boundary
-
-Synthetic-review detection is not equivalent to determining truth. A review can
-be genuine but mistaken, or machine-assisted but accurate. Defenses should combine
-provenance, coordination patterns, product consistency, claim verification, and
-uncertainty rather than relying on writing style alone.
+The [summary](audit_summary.csv) also records median movement and entry into the top five. A rank gain depends on the [scoring parameters](parameter_sensitivity_note.md). It leaves open whether a model shown these products would [choose the target](model_extension_note.md).

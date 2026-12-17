@@ -1,0 +1,13 @@
+category,stage,rows,parents,children
+subscription_boxes,raw,16216,641,1128
+subscription_boxes,length_screen,15630,638,1116
+subscription_boxes,valid_fields,15630,638,1116
+subscription_boxes,metadata_title,15618,637,1115
+subscription_boxes,min_3_raw,15276,381,851
+subscription_boxes,deduplicated,15074,381,851
+gift_cards,raw,152410,1137,1894
+gift_cards,length_screen,122124,1116,1861
+gift_cards,valid_fields,122124,1116,1861
+gift_cards,metadata_title,122124,1116,1861
+gift_cards,min_3_raw,121692,783,1525
+gift_cards,deduplicated,118267,783,1522
